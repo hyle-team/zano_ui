@@ -8,7 +8,7 @@ import { NgZone } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, startWith, switchMap, take } from 'rxjs/operators';
 import { ResponseCallRpc } from '@api/models/call_rpc.model';
-import { ALIAS_PREFIX, LEGACY_PREFIX } from '@parts/data/constants';
+import { ALIAS_COMMENT_MAX_SIZE_BYTES, ALIAS_PREFIX, LEGACY_PREFIX } from '@parts/data/constants';
 import { ResultSplitIntegratedAddress } from '@api/models/rpc.models';
 
 export const REG_EXP_HEX = /^[a-f0-9]{64}$/i;
@@ -17,6 +17,11 @@ export const REG_EXP_REGISTER_ALIAS_NAME = /^@?[a-z\d.-]{6,25}$/;
 export const REG_EXP_PASSWORD = /^[A-Za-z0-9~!?@#$%^&*_+|{}[\]()<>:;"'\-=/.,]{8,256}$/;
 
 export class ZanoValidators {
+    static aliasComment({ value }: AbstractControl): ValidationErrors | null {
+        const bytes = new TextEncoder().encode(value).length;
+        return bytes > ALIAS_COMMENT_MAX_SIZE_BYTES ? { maxBytes: { max: ALIAS_COMMENT_MAX_SIZE_BYTES } } : null;
+    }
+
     static walletPassword(control: AbstractControl): ValidationErrors | null {
         const value = control.value;
         if (!value) {

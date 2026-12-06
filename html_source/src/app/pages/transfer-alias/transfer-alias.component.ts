@@ -1,4 +1,5 @@
 import { Component, NgZone, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BackendService } from '@api/services/backend.service';
 import { VariablesService } from '@parts/services/variables.service';
@@ -8,7 +9,7 @@ import { hasOwnProperty } from '@parts/functions/has-own-property';
 import BigNumber from 'bignumber.js';
 import { BreadcrumbItems } from '@parts/components/breadcrumbs/breadcrumbs.models';
 import { AliasInfo } from '@api/models/alias.model';
-import { MAX_COMMENT_LENGTH } from '@parts/data/constants';
+import { ZanoValidators } from '@parts/utils/zano-validators';
 
 @Component({
     selector: 'app-transfer-alias',
@@ -18,6 +19,8 @@ export class TransferAliasComponent implements OnInit {
     wallet: Wallet;
 
     alias_info: AliasInfo;
+
+    readonly comment = new FormControl('', { nonNullable: true, validators: ZanoValidators.aliasComment });
 
     breadcrumbItems: BreadcrumbItems = [
         {
@@ -55,7 +58,9 @@ export class TransferAliasComponent implements OnInit {
 
     ngOnInit(): void {
         this.wallet = this.variablesService.current_wallet;
-        this.alias_info = { ...(this.historyState.alias_info ? this.historyState.alias_info : this.wallet.alias_info) };
+        const alias = this.historyState.alias_info ?? this.wallet.alias_info;
+        this.alias_info = { ...alias, comment: alias?.comment ?? '' };
+        this.comment.setValue(this.alias_info.comment);
         const unlocked_balance = new BigNumber(this.wallet.getBalanceByTicker('ZANO')?.unlocked || 0);
         this.notEnoughMoney = unlocked_balance.isLessThan(this.variablesService.default_fee_big);
     }
@@ -98,13 +103,13 @@ export class TransferAliasComponent implements OnInit {
     }
 
     transferAlias(): void {
-        if (this.requestProcessing || !this.permissionSend || !this.transferAddressValid || this.notEnoughMoney) {
+        if (this.requestProcessing || !this.permissionSend || !this.transferAddressValid || this.notEnoughMoney || this.comment.invalid) {
             return;
         }
         this.requestProcessing = true;
         this.backend.updateAlias(
             this.wallet.wallet_id,
-            { ...this.alias_info, address: this.transferAddress },
+            { ...this.alias_info, address: this.transferAddress, comment: this.comment.value },
             this.variablesService.default_fee,
             (status, data) => {
                 if (status && hasOwnProperty(data, 'success') && data.success) {
@@ -117,6 +122,4 @@ export class TransferAliasComponent implements OnInit {
             }
         );
     }
-
-    protected readonly MAX_COMMENT_LENGTH = MAX_COMMENT_LENGTH;
 }

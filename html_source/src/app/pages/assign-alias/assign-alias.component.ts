@@ -10,9 +10,8 @@ import BigNumber from 'bignumber.js';
 import { Subject } from 'rxjs';
 import { hasOwnProperty } from '@parts/functions/has-own-property';
 import { takeUntil } from 'rxjs/operators';
-import { REG_EXP_REGISTER_ALIAS_NAME } from '@parts/utils/zano-validators';
+import { REG_EXP_REGISTER_ALIAS_NAME, ZanoValidators } from '@parts/utils/zano-validators';
 import { BreadcrumbItems } from '@parts/components/breadcrumbs/breadcrumbs.models';
-import { MAX_COMMENT_LENGTH } from '@parts/data/constants';
 
 const NameValidators = [
     Validators.required,
@@ -20,8 +19,6 @@ const NameValidators = [
     Validators.maxLength(25),
     Validators.pattern(REG_EXP_REGISTER_ALIAS_NAME),
 ];
-
-const CommentValidators = [Validators.maxLength(MAX_COMMENT_LENGTH)];
 
 @Component({
     selector: 'app-assign-alias',
@@ -42,7 +39,7 @@ export class AssignAliasComponent implements OnInit, OnDestroy {
 
     form = this._fb.group({
         name: this._fb.control('', NameValidators),
-        comment: this._fb.control('', CommentValidators),
+        comment: this._fb.control('', ZanoValidators.aliasComment),
     });
 
     alias = {
