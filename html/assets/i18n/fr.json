@@ -567,6 +567,7 @@
         "INVALID_TICKER_PATTERN": "Symbole invalide. Utilisez uniquement des lettres (A-Z, a–z), des chiffres (0–9)",
         "MAX": "Max {{ max }}",
         "MAX_DECIMAL_POINT": "Point décimal max {{ max }}",
+        "MAX_BYTES": "Longueur maximale : {{ max }} octets en UTF-8.",
         "MAX_LENGTH": "Longueur maximale {{ requiredLength }}",
         "MIN": "Min {{ min }}",
         "MIN_LENGTH": "Longueur min {{ requiredLength }}",
