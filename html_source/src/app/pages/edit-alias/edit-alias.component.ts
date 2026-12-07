@@ -1,4 +1,5 @@
 import { Component, NgZone, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BackendService } from '@api/services/backend.service';
 import { VariablesService } from '@parts/services/variables.service';
@@ -7,6 +8,7 @@ import { Wallet } from '@api/models/wallet.model';
 import { BigNumber } from 'bignumber.js';
 import { BreadcrumbItems } from '@parts/components/breadcrumbs/breadcrumbs.models';
 import { AliasInfo } from '@api/models/alias.model';
+import { ZanoValidators } from '@parts/utils/zano-validators';
 
 @Component({
     selector: 'app-edit-alias',
@@ -36,7 +38,7 @@ export class EditAliasComponent implements OnInit {
         },
     ];
 
-    oldAliasComment: string;
+    readonly comment = new FormControl('', { nonNullable: true, validators: ZanoValidators.aliasComment });
 
     notEnoughMoney: boolean;
 
@@ -56,26 +58,23 @@ export class EditAliasComponent implements OnInit {
 
     ngOnInit(): void {
         this.wallet = this.variablesService.current_wallet;
-        this.alias_info = { ...(this.historyState.alias_info ? this.historyState.alias_info : this.wallet.alias_info) };
-        this.oldAliasComment = this.alias_info.comment;
+        const alias = this.historyState.alias_info ?? this.wallet.alias_info;
+        this.alias_info = { ...alias, comment: alias?.comment ?? '' };
+        this.comment.setValue(this.alias_info.comment);
         const balance = new BigNumber(this.wallet.getBalanceByTicker('ZANO')?.unlocked || 0);
         this.notEnoughMoney = balance.isLessThan(this.variablesService.default_fee_big);
     }
 
     updateAlias(): void {
-        if (
-            this.requestProcessing ||
-            this.notEnoughMoney ||
-            this.oldAliasComment === this.alias_info.comment ||
-            this.alias_info.comment.length > this.variablesService.maxCommentLength
-        ) {
+        if (this.requestProcessing || this.notEnoughMoney || this.alias_info.comment === this.comment.value || this.comment.invalid) {
             return;
         }
         this.requestProcessing = true;
-        this.backend.updateAlias(this.wallet.wallet_id, this.alias_info, this.variablesService.default_fee, (status) => {
+        const alias = { ...this.alias_info, comment: this.comment.value };
+        this.backend.updateAlias(this.wallet.wallet_id, alias, this.variablesService.default_fee, (status) => {
             if (status) {
                 this.modalService.prepareModal('success', '');
-                this.wallet.alias_info['comment'] = this.alias_info.comment;
+                this.wallet.alias_info['comment'] = alias.comment;
                 this.ngZone.run(() => {
                     this.router.navigate(['/wallet/']);
                 });

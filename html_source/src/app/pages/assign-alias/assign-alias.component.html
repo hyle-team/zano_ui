@@ -90,13 +90,14 @@
                         [attr.aria-describedby]="'alias-comment-error'"
                         [attr.aria-invalid]="form.controls.comment.invalid || null"
                     ></textarea>
-                    <ng-container *ngIf="form.controls.comment | isVisibleControlError">
-                        <div class="error" [attr.aria-live]="'assertive'" id="alias-comment-error">
-                            <ng-container *ngIf="form.controls.comment.hasError('maxlength')">
-                                {{ 'ASSIGN_ALIAS.FORM_ERRORS.MAX_LENGTH' | translate }}
-                            </ng-container>
-                        </div>
-                    </ng-container>
+                    <div
+                        *ngIf="form.controls.comment.getError('maxBytes') as limit"
+                        class="error"
+                        aria-live="assertive"
+                        id="alias-comment-error"
+                    >
+                        {{ 'ERRORS.MAX_BYTES' | translate: limit }}
+                    </div>
                 </fieldset>
 
                 <p class="mb-2">

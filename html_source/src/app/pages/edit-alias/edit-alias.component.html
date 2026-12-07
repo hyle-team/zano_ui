@@ -34,10 +34,9 @@
                     </label>
                     <textarea
                         (contextmenu)="variablesService.onContextMenu($event)"
-                        [(ngModel)]="alias_info.comment"
+                        [formControl]="comment"
                         [attr.aria-describedby]="'alias-comment-error1 alias-comment-error2'"
-                        [maxlength]="variablesService.maxCommentLength + ''"
-                        [ngModelOptions]="{ standalone: true }"
+                        [attr.aria-invalid]="comment.invalid || null"
                         [placeholder]="'EDIT_ALIAS.COMMENT.PLACEHOLDER' | translate"
                         appAutofocus
                         autofocus
@@ -46,7 +45,7 @@
                     </textarea>
 
                     <div
-                        *ngIf="alias_info.comment.length > 0 && notEnoughMoney"
+                        *ngIf="comment.value.length > 0 && notEnoughMoney"
                         aria-live="assertive"
                         class="error"
                         id="alias-comment-error1"
@@ -54,12 +53,12 @@
                         {{ 'EDIT_ALIAS.FORM_ERRORS.NO_MONEY' | translate }}
                     </div>
                     <div
-                        *ngIf="alias_info.comment.length >= variablesService.maxCommentLength"
+                        *ngIf="comment.getError('maxBytes') as limit"
                         aria-live="assertive"
                         class="error"
                         id="alias-comment-error2"
                     >
-                        {{ 'EDIT_ALIAS.FORM_ERRORS.MAX_LENGTH' | translate }}
+                        {{ 'ERRORS.MAX_BYTES' | translate: limit }}
                     </div>
                 </fieldset>
 
@@ -76,11 +75,7 @@
 
                 <button
                     (click)="updateAlias()"
-                    [disabled]="
-                        notEnoughMoney ||
-                        oldAliasComment === alias_info.comment ||
-                        alias_info.comment.length > variablesService.maxCommentLength
-                    "
+                    [disabled]="notEnoughMoney || alias_info.comment === comment.value || comment.invalid"
                     class="primary big w-100"
                     type="button"
                 >

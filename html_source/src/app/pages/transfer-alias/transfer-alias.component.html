@@ -36,12 +36,16 @@
                         {{ 'TRANSFER_ALIAS.COMMENT.LABEL' | translate }}
                     </label>
                     <textarea
-                        [(ngModel)]="alias_info.comment"
-                        [maxlength]="MAX_COMMENT_LENGTH"
+                        [formControl]="comment"
+                        aria-describedby="alias-comment-error"
+                        [attr.aria-invalid]="comment.invalid || null"
                         id="alias-comment"
                         name="alias-comment"
                         placeholder="{{ 'EDIT_ALIAS.COMMENT.PLACEHOLDER' | translate }}"
                     ></textarea>
+                    <div *ngIf="comment.getError('maxBytes') as limit" class="error" aria-live="assertive" id="alias-comment-error">
+                        {{ 'ERRORS.MAX_BYTES' | translate: limit }}
+                    </div>
                 </fieldset>
 
                 <fieldset class="form__field">
@@ -105,7 +109,7 @@
 
                 <button
                     (click)="transferAlias()"
-                    [disabled]="transferAddressAlias || !transferAddressValid || notEnoughMoney"
+                    [disabled]="transferAddressAlias || !transferAddressValid || notEnoughMoney || comment.invalid"
                     class="primary big w-100"
                     type="button"
                 >

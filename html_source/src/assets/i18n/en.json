@@ -567,6 +567,7 @@
         "INVALID_TICKER_PATTERN": "Invalid ticker. Use only letters (A-Z, a–z), numbers (0–9)",
         "MAX": "Max {{ max }}",
         "MAX_DECIMAL_POINT": "Max decimal point {{ max }}",
+        "MAX_BYTES": "Maximum length: {{ max }} bytes in UTF-8.",
         "MAX_LENGTH": "Maximin length {{ requiredLength }}",
         "MIN": "Min {{ min }}",
         "MIN_LENGTH": "Min length {{ requiredLength }}",
