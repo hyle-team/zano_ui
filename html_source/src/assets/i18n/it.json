@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} ha {{decimals}} cifre decimali. Il massimo consentito è {{limit}}.",
+            "PREFIX": "L’importo richiesto di",
+            "TITLE": "Troppe cifre decimali"
+        },
         "BUTTONS": {
             "BUTTON1": "Avanti...",
             "BUTTON2": "Firma e invia...",

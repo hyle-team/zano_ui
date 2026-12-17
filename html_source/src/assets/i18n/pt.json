@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} tem {{decimals}} casas decimais. O máximo permitido é {{limit}}.",
+            "PREFIX": "O valor solicitado de",
+            "TITLE": "Excesso de casas decimais"
+        },
         "BUTTONS": {
             "BUTTON1": "Próximo...",
             "BUTTON2": "Assinar e Enviar...",

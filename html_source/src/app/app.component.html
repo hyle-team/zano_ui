@@ -29,3 +29,22 @@
 
 <!-- Open Wallet Modal -->
 <app-open-wallet-modal *ngIf="needOpenWallets.length" [wallets]="needOpenWallets"></app-open-wallet-modal>
+
+<ng-template #amountErrorDialog let-error>
+    <mat-dialog-content>
+        <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap="1.6rem">
+            <mat-icon svgIcon="zano-system-modal-error" fxFlex="0 0 3rem" style="height: 3rem"></mat-icon>
+            <div class="word-break-break-word" fxFlex>
+                <h3 id="deeplink-amount-title" class="mb-1">{{ 'DEEPLINK.AMOUNT_ERROR.TITLE' | translate }}</h3>
+                <p id="deeplink-amount-details">
+                    {{ 'DEEPLINK.AMOUNT_ERROR.PREFIX' | translate }}
+                    {{ error.amount.slice(0, error.excessStart) }}<span class="color-red">{{ error.amount.slice(error.excessStart) }}</span>
+                    {{ 'DEEPLINK.AMOUNT_ERROR.MESSAGE' | translate : error }}
+                </p>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="center">
+        <button class="primary small" mat-dialog-close style="max-width: 13.6rem" type="button">{{ 'MODALS.OK' | translate }}</button>
+    </mat-dialog-actions>
+</ng-template>

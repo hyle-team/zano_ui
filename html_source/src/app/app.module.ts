@@ -17,7 +17,7 @@ import { FlexModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
 import { RegisterContextTemplatesComponent } from '@parts/components/register-context-templates.component';
 import { DEFAULT_DIALOG_CONFIG, DialogConfig } from '@angular/cdk/dialog';
-import { MatIconRegistry } from '@angular/material/icon';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { svgIcons } from '../assets/zano-icons';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogConfig, MatDialogModule } from '@angular/material/dialog';
 
@@ -86,6 +86,7 @@ const providerMatDialog: Provider = {
         FlexModule,
         FormsModule,
         MatDialogModule,
+        MatIconModule,
         RegisterContextTemplatesComponent,
         TranslateModule,
     ],

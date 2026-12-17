@@ -1,4 +1,4 @@
-import { Component, NgZone, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { BackendService, Commands } from '@api/services/backend.service';
 import { Router } from '@angular/router';
@@ -11,6 +11,7 @@ import { EMPTY, interval, of, Subject } from 'rxjs';
 import { catchError, filter, map, retry, startWith, switchMap, takeUntil } from 'rxjs/operators';
 import { hasOwnProperty } from '@parts/functions/has-own-property';
 import { Dialog } from '@angular/cdk/dialog';
+import { NoopScrollStrategy } from '@angular/cdk/overlay';
 import { ZanoLoadersService } from '@parts/services/zano-loaders.service';
 import { ParamsCallRpc } from '@api/models/call_rpc.model';
 import { BreakpointObserver, Breakpoints, BreakpointState } from '@angular/cdk/layout';
@@ -20,7 +21,7 @@ import { VerifiedAssetInfoWhitelist } from '@api/models/assets.model';
 import { WalletsService } from '@parts/services/wallets.service';
 import { WrapInfo } from '@api/models/wrap-info';
 import { AliasInfo } from '@api/models/alias.model';
-import { parseDeeplinkString } from '@parts/utils/parse-deeplink-string';
+import { getDeeplinkAmountError, parseDeeplinkString } from '@parts/utils/parse-deeplink-string';
 import { DeeplinkModalComponent } from '@parts/modals/deeplink-modal/deeplink-modal.component';
 import { AppSettings } from '@parts/interfaces/app-settings.interface';
 
@@ -29,6 +30,8 @@ import { AppSettings } from '@parts/interfaces/app-settings.interface';
     templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit, OnDestroy {
+    @ViewChild('amountErrorDialog', { static: true }) private amountErrorDialog: TemplateRef<unknown>;
+
     onQuitRequest = false;
 
     firstOnlineState = false;
@@ -470,6 +473,20 @@ export class AppComponent implements OnInit, OnDestroy {
 
                             if (isDeeplinkDialogOpened) {
                                 this._modalService.prepareModal('info', 'DEEPLINK.LABELS.LABEL13');
+                                return;
+                            }
+
+                            const amountError = getDeeplinkAmountError(deeplinkResponse, availableWallets);
+                            if (amountError) {
+                                const excessStart = amountError.amount.indexOf('.') + 1 + amountError.limit;
+                                this._matDialog.open(this.amountErrorDialog, {
+                                    data: { ...amountError, excessStart },
+                                    maxWidth: '52rem',
+                                    role: 'alertdialog',
+                                    scrollStrategy: new NoopScrollStrategy(),
+                                    ariaLabelledBy: 'deeplink-amount-title',
+                                    ariaDescribedBy: 'deeplink-amount-details',
+                                });
                                 return;
                             }
 
