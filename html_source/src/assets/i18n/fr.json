@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} comporte {{decimals}} décimales. La limite est de {{limit}}.",
+            "PREFIX": "Le montant demandé de",
+            "TITLE": "Trop de décimales"
+        },
         "BUTTONS": {
             "BUTTON1": "Suivant...",
             "BUTTON2": "Signer et envoyer...",

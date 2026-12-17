@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} memiliki {{decimals}} angka di belakang koma. Batasnya {{limit}}.",
+            "PREFIX": "Jumlah yang diminta sebesar",
+            "TITLE": "Terlalu banyak angka desimal"
+        },
         "BUTTONS": {
             "BUTTON1": "Berikutnya...",
             "BUTTON2": "Tanda Tangan & Kirim...",
