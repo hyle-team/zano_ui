@@ -666,13 +666,6 @@ export class AppComponent implements OnInit, OnDestroy {
                     this._backendService.setEnableTor(appUseTor);
 
                     /* Navigation */
-                    if (persistedWallets.length === 0) {
-                        this._ngZone.run(() => {
-                            this._router.navigate([`auth/no-wallet`]).then();
-                        });
-                        return;
-                    }
-
                     if (this._router.url !== '/login') {
                         this._backendService.haveSecureAppData((statusPass) => {
                             console.log('--------- haveSecureAppData ----------', statusPass);
@@ -681,6 +674,10 @@ export class AppComponent implements OnInit, OnDestroy {
                                     this._router.navigate(['/login'], {
                                         queryParams: { type: 'auth' },
                                     });
+                                });
+                            } else if (persistedWallets.length === 0) {
+                                this._ngZone.run(() => {
+                                    this._router.navigate([`auth/no-wallet`]).then();
                                 });
                             } else {
                                 if (Object.keys(data).length !== 0) {
