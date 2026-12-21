@@ -19,6 +19,17 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { SwapDetailsComponent } from '../../modals/swap-details/swap-details.component';
 import { AssetTagComponent } from '@parts/components/asset-tag/asset-tag.component';
 
+// CURRENCY_BLOCK_GRANTED_FULL_REWARD_ZONE = 125000;
+// CURRENCY_COINBASE_BLOB_RESERVED_SIZE = 1100;
+// CURRENCY_MAX_TRANSACTION_BLOB_SIZE = 125000 - 2 * 1100;
+// CURRENCY_TX_PRACTICAL_MAX_INPUTS = 80;
+// CURRENCY_TX_MAX_ALLOWED_OUTS = 32;
+// - per input: 2 points + 1 scalar + 1 uint64 varint = 2 * 160 + 32 + 10 = 362 bytes;
+// - per output: 3 points + 3 scalars = 3 * 160 + 3 * 32 = 576 bytes;
+// - fixed fields and overhead: up to 673 + 10 vector lengths + 3 version bytes + 3 context length bytes = 689 bytes
+// Hex length: 2 * (122799 + 79 * 362 + 32 * 576 + 689) = 341036
+const MAX_SWAP_PROPOSAL_HEX_LENGTH = 341036;
+
 @Component({
     selector: 'app-confirm-swap',
     standalone: true,
@@ -54,7 +65,7 @@ export class ConfirmSwapComponent implements OnInit, OnDestroy {
     fb = inject(NonNullableFormBuilder);
 
     form = this.fb.group({
-        hex_raw_proposal: this.fb.control<string>('', [Validators.required]),
+        hex_raw_proposal: this.fb.control<string>('', [Validators.required, Validators.maxLength(MAX_SWAP_PROPOSAL_HEX_LENGTH)]),
     });
 
     proposalDetails: ProposalDetails | undefined;
@@ -76,6 +87,12 @@ export class ConfirmSwapComponent implements OnInit, OnDestroy {
             .pipe(distinctUntilChanged(), debounceTime(500), takeUntil(this.destroy$))
             .subscribe({
                 next: (hex_raw_proposal: string) => {
+                    if (this.form.controls.hex_raw_proposal.hasError('maxlength')) {
+                        this.hex_raw_proposal = undefined;
+                        this.proposalDetails = undefined;
+                        this.errorRpc = undefined;
+                        return;
+                    }
                     this.hex_raw_proposal = hex_raw_proposal;
                     this.getProposalDetails(hex_raw_proposal);
                 },
@@ -105,7 +122,7 @@ export class ConfirmSwapComponent implements OnInit, OnDestroy {
     }
 
     acceptProposal(): void {
-        if (!this.hex_raw_proposal) {
+        if (!this.hex_raw_proposal || this.form.controls.hex_raw_proposal.hasError('maxlength')) {
             return;
         }
         const { wallet_id } = this.variablesService.current_wallet;
@@ -148,6 +165,9 @@ export class ConfirmSwapComponent implements OnInit, OnDestroy {
 
         this.backendService.call_wallet_rpc([wallet_id, params], (status, response_data) => {
             this.ngZone.run(() => {
+                if (this.form.controls.hex_raw_proposal.hasError('maxlength')) {
+                    return;
+                }
                 const proposal = response_data?.result?.['proposal'];
                 if (proposal) {
                     this.proposalDetails = proposal;

@@ -9,13 +9,15 @@
             <textarea
                 [placeholder]="'CONFIRM_SWAP.FORM.PLACEHOLDERS.PLACEHOLDER1' | translate"
                 aria-required="true"
-                maxlength="15000"
                 formControlName="hex_raw_proposal"
                 id="swap-proposal-hex"
             ></textarea>
+            <div *ngIf="form.controls.hex_raw_proposal.getError('maxlength') as err" aria-live="assertive" class="error">
+                {{ 'ERRORS.MAX_LENGTH' | translate : { requiredLength: err.requiredLength } }}
+            </div>
         </fieldset>
 
-        <div *ngIf="proposalDetails" class="form__field mb-2">
+        <div *ngIf="proposalDetails && !form.controls.hex_raw_proposal.hasError('maxlength')" class="form__field mb-2">
             <label for="swap-proposal-hex">
                 {{ 'CONFIRM_SWAP.FORM.LABELS.LABEL2' | translate }}
             </label>
@@ -62,7 +64,7 @@
         <div class="actions">
             <button
                 (click)="swapConfirmMasterPasswordDialog()"
-                [disabled]="!proposalDetails"
+                [disabled]="!proposalDetails || form.controls.hex_raw_proposal.hasError('maxlength')"
                 class="btn primary big w-100 mr-0_5"
                 type="button"
             >
@@ -74,7 +76,7 @@
             </a>
         </div>
 
-        <div *ngIf="errorRpc" aria-live="assertive" class="error mt-2">
+        <div *ngIf="errorRpc && !form.controls.hex_raw_proposal.hasError('maxlength')" aria-live="assertive" class="error mt-2">
             {{ 'ERRORS.INVALID_PROPOSAL' | translate }}
         </div>
     </form>
