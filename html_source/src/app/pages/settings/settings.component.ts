@@ -110,6 +110,10 @@ export class SettingsComponent implements OnInit, OnDestroy {
             name: 'pt',
             language: 'SETTINGS.LANGUAGE.PT',
         },
+        {
+            name: 'ru',
+            language: 'SETTINGS.LANGUAGE.RU',
+        },
     ];
 
     appLockOptions = [
