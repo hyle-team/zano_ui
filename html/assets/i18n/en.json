@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} has {{decimals}} decimal places. The maximum is {{limit}}.",
+            "PREFIX": "The requested amount of",
+            "TITLE": "Too many decimal places"
+        },
         "BUTTONS": {
             "BUTTON1": "Next...",
             "BUTTON2": "Sign & Send...",

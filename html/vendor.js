@@ -95081,7 +95081,7 @@ Papa.ɵprov = (0,_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjectabl
 
 var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/* @license
 Papa Parse
-v5.7.1
+v5.7.2
 https://github.com/mholt/PapaParse
 License: MIT
 */
@@ -95395,7 +95395,7 @@ License: MIT
         L = !1,
         F = null == C.quoteChar ? '"' : C.quoteChar,
         z = F;
-    if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
+    if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || "" === S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
     !0 === x ? x = "#" : ("string" != typeof x || -1 < w.BAD_DELIMITERS.indexOf(x)) && (x = !1), "\n" !== O && "\r" !== O && "\r\n" !== O && (O = "\n");
     var M = 0,
         j = !1;
@@ -95479,7 +95479,7 @@ License: MIT
 
       function w(e) {
         var t = 0;
-        return t = -1 !== e && (e = i.substring(m + 1, e)) && "" === e.trim() ? e.length : t;
+        return t = -1 !== e && (e = i.substring(m + 1, e)) && "" === e.trimStart() ? e.length : t;
       }
 
       function b(e) {
@@ -95506,7 +95506,7 @@ License: MIT
 
               for (; e = i + "_" + t, t++, o.has(e););
 
-              o.add(e), s[r] = e, a[i]++, n = !0, (D = null === D ? {} : D)[e] = i;
+              o.add(e), s[r] = e, a[i] = t, n = !0, (D = null === D ? {} : D)[e] = i;
             } else a[i] = 1, s[r] = i;
 
             o.add(i);
