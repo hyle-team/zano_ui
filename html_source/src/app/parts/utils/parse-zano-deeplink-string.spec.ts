@@ -1,4 +1,6 @@
-import { parseDeeplinkString } from './parse-deeplink-string';
+import { Wallet } from '@api/models/wallet.model';
+import { ZANO_ASSET_INFO } from '@parts/data/zano-assets-info';
+import { getDeeplinkAmountError, parseDeeplinkString } from './parse-deeplink-string';
 
 describe('parseZanoDeeplinkString', () => {
     it('returns null when amount and asset_id are missing', () => {
@@ -116,5 +118,50 @@ describe('parseZanoDeeplinkString', () => {
 
     it('returns null when amount contains non-numeric characters', () => {
         expect(parseDeeplinkString('zano:action=send&address=abc&amount=10abc&asset_id=asset_1')).toBeNull();
+    });
+});
+
+describe('getDeeplinkAmountError', () => {
+    const walletWith = (asset_info: typeof ZANO_ASSET_INFO) => {
+        const wallet = jasmine.createSpyObj<Wallet>('Wallet', ['getBalanceByAssetId']);
+        const balance = { asset_info, awaiting_in: 0, awaiting_out: 0, total: 0, unlocked: 0 };
+        wallet.getBalanceByAssetId.and.callFake((id) => (id === asset_info.asset_id ? balance : undefined));
+        return wallet;
+    };
+
+    const parse = (amount: string, assetId = ZANO_ASSET_INFO.asset_id) =>
+        parseDeeplinkString(`zano:action=send&address=abc&asset_id=${assetId}&amount=${amount}`);
+
+    for (const amount of ['5.0000000000001', '1.1234567890123']) {
+        it(`reports the original amount and required precision for ${amount} ZANO`, () => {
+            expect(getDeeplinkAmountError(parse(amount), [walletWith(ZANO_ASSET_INFO)])).toEqual({
+                amount,
+                ticker: 'ZANO',
+                decimals: 13,
+                limit: 12,
+            });
+        });
+    }
+
+    for (const amount of ['1.123456789012', '1.1234567890120']) {
+        it(`accepts ${amount} ZANO unchanged`, () => {
+            const link = parse(amount);
+            expect(getDeeplinkAmountError(link, [walletWith(ZANO_ASSET_INFO)])).toBeNull();
+            expect(link.amount).toBe(amount);
+        });
+    }
+
+    it('uses the asset precision even when only the second wallet has the asset', () => {
+        const token = walletWith({ ...ZANO_ASSET_INFO, asset_id: 'token', ticker: 'TOK', decimal_point: 2 });
+        expect(getDeeplinkAmountError(parse('1.001', 'token'), [walletWith(ZANO_ASSET_INFO), token])).toEqual({
+            amount: '1.001',
+            ticker: 'TOK',
+            decimals: 3,
+            limit: 2,
+        });
+    });
+
+    it('leaves unknown assets to the wallet selection dialog', () => {
+        expect(getDeeplinkAmountError(parse('5.0000000000001', 'unknown'), [walletWith(ZANO_ASSET_INFO)])).toBeNull();
     });
 });

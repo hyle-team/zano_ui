@@ -490,6 +490,11 @@
         }
     },
     "DEEPLINK": {
+        "AMOUNT_ERROR": {
+            "MESSAGE": "{{ticker}} hat {{decimals}} Nachkommastellen. Zulässig sind höchstens {{limit}}.",
+            "PREFIX": "Der angeforderte Betrag von",
+            "TITLE": "Zu viele Nachkommastellen"
+        },
         "BUTTONS": {
             "BUTTON1": "Weiter...",
             "BUTTON2": "Signieren & Senden...",

@@ -1,4 +1,6 @@
 import { DeeplinkResponse } from '@api/models/deeplink.model';
+import { Wallet } from '@api/models/wallet.model';
+import { BigNumber } from 'bignumber.js';
 
 type SupportedSendKey = 'action' | 'address' | 'amount' | 'asset_id' | 'comment';
 
@@ -72,4 +74,18 @@ export const parseDeeplinkString = (deeplink: string): DeeplinkResponse | null =
     }
 
     return parsedDeeplink;
+};
+
+export const getDeeplinkAmountError = (
+    { amount, asset_id }: DeeplinkResponse,
+    wallets: Wallet[]
+): { amount: string; ticker: string; decimals: number; limit: number } | null => {
+    const decimals = new BigNumber(amount).decimalPlaces();
+    for (const wallet of wallets) {
+        const asset = wallet.getBalanceByAssetId(asset_id)?.asset_info;
+        if (asset && decimals > asset.decimal_point) {
+            return { amount, ticker: asset.ticker, decimals, limit: asset.decimal_point };
+        }
+    }
+    return null;
 };
