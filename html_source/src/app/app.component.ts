@@ -930,7 +930,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     private _initTranslate(): void {
-        const supportedLanguages: string[] = ['en', 'fr', 'de', 'it', 'id', 'pt'];
+        const supportedLanguages: string[] = ['en', 'fr', 'de', 'it', 'id', 'pt', 'ru'];
         const defaultLanguage: string = supportedLanguages[0];
 
         this._translateService.addLangs(supportedLanguages);

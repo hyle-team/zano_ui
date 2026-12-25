@@ -1,0 +1,1242 @@
+{
+    "ACCESSIBILITY": {
+        "ADD_WALLET": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "Страница, на которой можно создать новый кошелёк, открыть существующий или восстановить кошелёк."
+            }
+        },
+        "ASSETS": {
+            "LABELS": {
+                "LABEL1": "Таблица активов",
+                "LABEL2": "Постраничная навигация",
+                "LABEL3": "Назад",
+                "LABEL4": "Далее",
+                "LABEL5": "Меню актива: {{ full_name }}",
+                "LABEL6": "Строка актива: {{ full_name }}"
+            }
+        },
+        "ASSIGN_ALIAS": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "Добавление псевдонима для вашего кошелька. Вы можете создать уникальное имя и комментарий. Другие пользователи смогут отправлять средства на это имя."
+            }
+        },
+        "AUTH": {
+            "LOGIN": {
+                "ARIAL_LABEL1": "Карточка входа с формой",
+                "ARIAL_LABEL2": "Форма настройки мастер-пароля",
+                "ARIAL_LABEL3": "Введите мастер-пароль",
+                "ARIAL_LABEL4": "Подтвердите новый пароль",
+                "ARIAL_LABEL5": "Сохранить мастер-пароль",
+                "ARIAL_LABEL6": "Пропустить создание пароля",
+                "ARIAL_LABEL7": "Войти с мастер-паролем",
+                "ARIAL_LABEL8": "Войти с паролем",
+                "ARIAL_LABEL9": "Сбросить приложение"
+            }
+        },
+        "BACK_BUTTON": {
+            "ARIA_LABEL1": "Назад"
+        },
+        "CREATE_SWAP": {
+            "LABELS": {
+                "LABEL1": "Выбрать актив",
+                "LABEL2": "Поменять местами"
+            }
+        },
+        "CREATE_WALLET": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "На этой странице можно создать кошелёк"
+            }
+        },
+        "EDIT_ALIAS": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "Страница редактирования псевдонима. Изменить можно только комментарий."
+            }
+        },
+        "HISTORY": {
+            "LABELS": {
+                "LABEL1": "Таблица истории"
+            }
+        },
+        "MY_ALIASES_DIALOG": {
+            "LABELS": {
+                "LABEL1": "Изменить",
+                "LABEL2": "Отправить"
+            }
+        },
+        "PAGINATION": {
+            "LABELS": {
+                "LABEL1": "Постраничная навигация",
+                "LABEL2": "Назад",
+                "LABEL3": "Далее"
+            }
+        },
+        "RESTORE_WALLET": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "Страница восстановления кошелька. Заполните все поля и введите сид-фразу."
+            }
+        },
+        "SEND": {
+            "LABELS": {
+                "LABEL1": "Удалить строку получателя",
+                "LABEL2": "Переключить режим ввода"
+            }
+        },
+        "SETTINGS": {
+            "ARIA_LABEL1": "Копировать версию сборки",
+            "ARIA_LABEL2": "Копировать секретный ключ",
+            "ARIA_LABEL3": "Сгенерировать заново"
+        },
+        "STAKING": {
+            "LABELS": {
+                "LABEL1": "Выбранный период:"
+            }
+        },
+        "TRANSFER_ALIAS": {
+            "DESCRIPTIONS": {
+                "DESCRIPTION1": "Страница передачи псевдонима другому кошельку"
+            }
+        },
+        "WALLET_CARD": {
+            "ARIA_LABEL1": "Прогресс синхронизации кошелька"
+        }
+    },
+    "ADD_DESTINATION": {
+        "TEXT1": "Добавить получателя",
+        "TEXT2": "Вы можете добавить ещё один адрес получателя."
+    },
+    "ASSETS": {
+        "DROP_DOWN_MENU": {
+            "ASSET_DETAILS": "Детали актива",
+            "REMOVE_ASSET": "Удалить актив",
+            "SEND": "Отправить",
+            "SWAP": "Обмен"
+        },
+        "FORM": {
+            "ERRORS": {
+                "INSUFICCIENT_FUNDS": "Недостаточно средств",
+                "WRONG_ASSET_ID": "Неверный ID актива"
+            }
+        },
+        "HIDE_EMPTY": "Скрыть пустые активы",
+        "MODALS": {
+            "ASSET_DETAILS": {
+                "BUTTONS": {
+                    "ADD_ASSET": "Добавить актив",
+                    "REMOVE": "Удалить"
+                },
+                "LABELS": {
+                    "ASSET_IS_GLOBALLY_WHITELISTED": "Актив в глобальном белом списке",
+                    "ASSET_IS_NOT_WHITELISTED": "Актив не в белом списке",
+                    "ASSET_IS_WHITELISTED": "Актив в белом списке",
+                    "CURRENT_SUPPLY": "Текущая эмиссия",
+                    "ID": "ID актива",
+                    "MAX_SUPPLE": "Макс. эмиссия",
+                    "NAME": "Название актива",
+                    "OWNER": "Владелец",
+                    "TICKER": "Тикер"
+                },
+                "TITLE": "Детали актива"
+            },
+            "CONFIRM_MODAL": {
+                "TITLE": "Удалить {{ full_name }}?"
+            }
+        },
+        "TABLE": {
+            "LABELS": {
+                "BALANCE": "Баланс",
+                "NAME": "Название",
+                "PRICE": "Цена",
+                "VALUE": "Стоимость"
+            }
+        }
+    },
+    "ASSET_TAG": {
+        "NATIVE": "Нативный",
+        "WHITELISTED": "В белом списке"
+    },
+    "ASSIGN_ALIAS": {
+        "BUTTON_ASSIGN": "Назначить",
+        "COMMENT": {
+            "LABEL": "Комментарий",
+            "PLACEHOLDER": "Введите комментарий",
+            "TOOLTIP": "Комментарий будет виден каждому, кто захочет отправить платёж на ваш псевдоним. Можно указать контакты, описание или любой текст. Позже комментарий можно изменить."
+        },
+        "COST": "Комиссия за псевдоним {{value}} {{currency}}",
+        "FORM_ERRORS": {
+            "MAX_LENGTH": "Достигнута максимальная длина комментария",
+            "NAME_EXISTS": "Такой псевдоним уже занят",
+            "NAME_LENGTH": "Введите псевдоним длиной от 6 до 25 символов. Это поле обязательно.",
+            "NAME_REQUIRED": "Укажите псевдоним",
+            "NAME_WRONG": "Некорректное имя. Используйте только латинские буквы (a–z), цифры (0–9) и символы (-.)",
+            "NO_MONEY": "Недостаточно средств для создания псевдонима"
+        },
+        "NAME": {
+            "LABEL": "Псевдоним",
+            "PLACEHOLDER": "Введите псевдоним",
+            "TOOLTIP": "Псевдоним — это короткое имя вашего кошелька. Он может содержать только латинские буквы, цифры и символы «.» и «-», и должен начинаться с «@»."
+        },
+        "ONE_ALIAS": "Для одного кошелька можно создать только один псевдоним",
+        "REQUEST_ADD_REG": "Псевдоним будет назначен в течение 10 минут"
+    },
+    "BACKEND_LOCALIZATION": {
+        "INCOME_TRANSFER_CONFIRMED": "Платёж получен",
+        "INCOME_TRANSFER_UNCONFIRMED": "Входящий платёж (не подтверждён)",
+        "IS_CONFIRMED": " ",
+        "IS_MINIMIZE": "Приложение Zano свёрнуто в системный трей",
+        "IS_RECEIVED": " ",
+        "LOCKED": "Заблокировано",
+        "MINED": "Добыто",
+        "QUIT": "Выход",
+        "RESTORE": "Вы можете развернуть его кликом или через контекстное меню",
+        "TRAY_MENU_MINIMIZE": "Свернуть",
+        "TRAY_MENU_SHOW": "Развернуть"
+    },
+    "BREADCRUMBS": {
+        "ADD_WALLET": "Добавить кошелёк",
+        "ASSIGN_ALIAS": "Создать псевдоним",
+        "CONTRACTS": "Контракты",
+        "CREATE_WALLET": "Создать новый кошелёк",
+        "EDIT_ALIAS": "Изменить псевдоним",
+        "NEW_PURCHASE": "Новая покупка",
+        "OLD_PURCHASE": "Покупка",
+        "OPEN_WALLET": "Открыть существующий кошелёк",
+        "RESTORE_WALLET": "Восстановить из резервной копии",
+        "SAVE_PHRASE": "Сохраните сид-фразу",
+        "TRANSFER_ALIAS": "Передать псевдоним",
+        "WALLET_DETAILS": "Настройки кошелька"
+    },
+    "BURN_CUSTOM_ASSET": {
+        "BUTTONS": {
+            "BUTTON1": "Отмена",
+            "BUTTON2": "Подтвердить"
+        },
+        "LABELS": {
+            "LABEL1": "Сжечь",
+            "LABEL2": "Сумма"
+        }
+    },
+    "CELL_ASSET_BALANCE": {
+        "LABELS": {
+            "LABEL1": "Общий баланс",
+            "LABEL2": "Неподтверждённый баланс"
+        },
+        "TOOLTIPS": {
+            "TOOLTIP1": "По архитектуре сети для транзакции со сдачей требуется 10 подтверждений, на это время сумма блокируется в кошельке. Блокировка длится 10 блоков (около 10 минут)."
+        }
+    },
+    "COMMON": {
+        "BACK": "Назад",
+        "BUILD_VERSION": "Версия сборки",
+        "BUILD_VERSION_COPIED": "Версия сборки скопирована",
+        "COPY": "Копировать",
+        "ENTER_CHAR_TO_SEARCH": "Начните вводить для поиска",
+        "LOADING": "Загрузка...",
+        "NO_ALIAS_FOUND": "Псевдоним не найден"
+    },
+    "CONFIRM": {
+        "BUTTON_CANCEL": "Отмена",
+        "BUTTON_CONFIRM": "Отправить",
+        "MESSAGE": {
+            "ADDRESS": "Адрес",
+            "AMOUNT": "Сумма",
+            "COMMENT": "Комментарий",
+            "FEE": "Комиссия",
+            "RECIPIENT": "Получатель",
+            "TOTAL": "Итого"
+        },
+        "TITLE": "Транзакция"
+    },
+    "CONFIRM_CREATE_CUSTOM_ASSET": {
+        "BUTTONS": {
+            "BUTTON1": "Отмена",
+            "BUTTON2": "Подтвердить"
+        },
+        "TABLE": {
+            "LABEL1": "Тикер",
+            "LABEL2": "Полное название",
+            "LABEL3": "Макс. эмиссия",
+            "LABEL4": "Текущая эмиссия",
+            "LABEL5": "Знаков после запятой",
+            "LABEL6": "Метаданные"
+        },
+        "TITLE": "Подтверждение"
+    },
+    "CONFIRM_SWAP": {
+        "BREADCRUMBS": {
+            "ITEM1": "Обмен",
+            "ITEM2": "Подтвердить обмен"
+        },
+        "FORM": {
+            "BUTTONS": {
+                "BUTTON1": "Принять предложение",
+                "BUTTON2": "Назад"
+            },
+            "LABELS": {
+                "LABEL1": "Hex-предложение обмена",
+                "LABEL2": "Детали предложения"
+            },
+            "PLACEHOLDERS": {
+                "PLACEHOLDER1": "Вставьте hex-предложение обмена"
+            },
+            "TABLE": {
+                "LABELS": {
+                    "LABEL1": "Отправляете",
+                    "LABEL2": "Получаете",
+                    "LABEL3": "Срок действия"
+                }
+            }
+        }
+    },
+    "CONTACTS": {
+        "ADD": "Добавить / изменить контакт",
+        "ADD_CONTACT": "Добавить контакт",
+        "BUTTON": {
+            "ADD": "Добавить контакт",
+            "ADD_EDIT": "Сохранить",
+            "DELETE": "Удалить",
+            "EDIT": "Изменить",
+            "GO_TO_WALLET": "Перейти к кошельку",
+            "IMPORT_EXPORT": "Импорт / экспорт",
+            "SEND": "Отправить"
+        },
+        "COPY": "- Копия",
+        "ERROR_EMPTY_LIST": "Список контактов пуст",
+        "ERROR_EXPORT": "Неверный формат файла. Сохраните файл в формате .csv",
+        "ERROR_IMPORT": "Ошибка при чтении файла!",
+        "ERROR_IMPORT_EMPTY": "Файл пуст",
+        "ERROR_TYPE_FILE": "Выберите корректный файл .csv",
+        "EXPORT": "Экспорт",
+        "FORM": {
+            "ADDRESS": "Адрес",
+            "NAME": "Имя",
+            "NOTES": "Заметки"
+        },
+        "FORM_ERRORS": {
+            "ADDRESS_DUBLICATED": "Такой адрес уже есть в списке",
+            "ADDRESS_NOT_VALID": "Некорректный адрес",
+            "ADDRESS_REQUIRED": "Укажите адрес",
+            "MAX_LENGTH": "Достигнута максимальная длина заметок",
+            "NAME_DUBLICATED": "Такое имя уже существует",
+            "NAME_LENGTH": "Имя должно содержать от 4 до 25 символов",
+            "NAME_REQUIRED": "Укажите имя",
+            "SET_MASTER_PASSWORD": "Установите мастер-пароль"
+        },
+        "IMPORT": "Импорт",
+        "IMPORT_EXPORT": "Импорт или экспорт контактов",
+        "OPEN_ADD_WALLET": "Открыть / добавить кошелёк",
+        "SEND": "Отправить",
+        "SEND_FROM": "Откуда отправить",
+        "SEND_TO": "Кому",
+        "SUCCESS_EXPORT": "Контакты экспортированы",
+        "SUCCESS_IMPORT": "Контакты импортированы",
+        "SUCCESS_SAVE": "Контакт обновлён",
+        "SUCCESS_SENT": "Контакт добавлен",
+        "TABLE": {
+            "ADDRESS": "Адрес",
+            "ALIAS": "Псевдоним",
+            "EMPTY": "Список контактов пуст",
+            "NAME": "Имя",
+            "NOTES": "Заметки"
+        },
+        "TITLE": "Список контактов"
+    },
+    "CONTEXT_MENU": {
+        "COPY": "копировать",
+        "PASTE": "вставить",
+        "SELECT": "выделить всё"
+    },
+    "CONTRACTS": {
+        "AMOUNT": "Сумма",
+        "COMMENTS": "Комментарии",
+        "CONTRACTS": "Контракты",
+        "DATE": "Дата",
+        "EMPTY": "Нет активных контрактов",
+        "LISTING_BUTTON": "Создать объявление",
+        "PURCHASE": "Покупка",
+        "PURCHASE_BUTTON": "Новая покупка",
+        "SELL": "Продажа",
+        "STATUS": "Статус",
+        "STATUS_MESSAGES": {
+            "BUYER": {
+                "ACCEPTED": "Продавец принял предложение контракта",
+                "BEING_CANCELLED": "Идёт отмена контракта",
+                "CANCELLED": "Контракт отменён",
+                "COMPLETED": "Контракт завершён",
+                "EXPIRED": "Срок предложения контракта истёк",
+                "IGNORED": "Продавец проигнорировал предложение контракта",
+                "IGNORED_CANCEL": "Продавец проигнорировал запрос на отмену контракта",
+                "NOT_RECEIVED": "Доставка не состоялась",
+                "NULLIFIED": "Все залоги сожжены",
+                "WAIT": "Ожидание подтверждения залогов",
+                "WAITING": "Ожидание ответа",
+                "WAITING_CANCEL": "Ожидание отмены контракта",
+                "WAITING_SELLER": "Ожидание доставки"
+            },
+            "SELLER": {
+                "ACCEPTED": "Контракт запущен",
+                "BEING_CANCELLED": "Идёт отмена контракта",
+                "CANCELLED": "Контракт отменён",
+                "COMPLETED": "Контракт завершён",
+                "EXPIRED": "Срок предложения контракта истёк",
+                "IGNORED": "Вы проигнорировали предложение контракта",
+                "IGNORED_CANCEL": "Вы проигнорировали запрос на отмену",
+                "NEW_CONTRACT": "Новое предложение контракта",
+                "NOT_RECEIVED": "Доставка не состоялась",
+                "NULLIFIED": "Все залоги сожжены",
+                "PROPOSAL_CANCEL": "Новый запрос на отмену контракта и возврат залогов",
+                "WAIT": "Ожидание подтверждения контракта",
+                "WAITING_BUYER": "Ожидание доставки"
+            }
+        },
+        "TIME_LEFT": {
+            "REMAINING_LESS_ONE": "На ответ осталось меньше часа",
+            "REMAINING_MANY": "Осталось часов: {{time}}",
+            "REMAINING_MANY_ALT": "Осталось часов: {{time}}",
+            "REMAINING_MANY_ALT_RESPONSE": "Осталось часов: {{time}}",
+            "REMAINING_MANY_ALT_WAITING": "Ожидание {{time}} ч.",
+            "REMAINING_MANY_RESPONSE": "Осталось часов: {{time}}",
+            "REMAINING_MANY_WAITING": "Ожидание {{time}} ч.",
+            "REMAINING_ONE": "Остался {{time}} час",
+            "REMAINING_ONE_RESPONSE": "Остался {{time}} час",
+            "REMAINING_ONE_WAITING": "Ожидание {{time}} ч."
+        }
+    },
+    "CREATE_NEW_ASSETS": {
+        "BREADCRUMBS": {
+            "BREADCRUMB1": "Свои активы",
+            "BREADCRUMB2": "Создать новый актив"
+        },
+        "FORM": {
+            "BUTTONS": {
+                "BUTTON1": "Создать"
+            },
+            "LABELS": {
+                "LABEL1": "Тикер",
+                "LABEL2": "Полное название",
+                "LABEL3": "Макс. эмиссия",
+                "LABEL4": "Текущая эмиссия",
+                "LABEL5": "Знаков после запятой",
+                "LABEL6": "Метаданные"
+            },
+            "PLACEHOLDERS": {
+                "PLACEHOLDER1": "Конфиденциальный токен",
+                "PLACEHOLDER2": "Комментарий"
+            }
+        }
+    },
+    "CREATE_SWAP": {
+        "BREADCRUMBS": {
+            "ITEM1": "Обмен",
+            "ITEM2": "Создать обмен"
+        },
+        "FORM": {
+            "BUTTONS": {
+                "BUTTON1": "Создать предложение",
+                "BUTTON2": "Отмена"
+            },
+            "ERRORS": {
+                "ERROR1": "Обмен одного и того же актива невозможен."
+            },
+            "LABELS": {
+                "LABEL1": "Отправляете",
+                "LABEL2": "Получаете",
+                "LABEL3": "Адрес контрагента"
+            },
+            "PLACEHOLDERS": {
+                "PLACEHOLDER1": "Введите сумму"
+            }
+        }
+    },
+    "CREATE_WALLET": {
+        "BUTTON_CREATE": "Создать кошелёк",
+        "BUTTON_SELECT": "Выбрать папку для кошелька",
+        "CONFIRM": "Подтвердите пароль кошелька",
+        "ERROR_CANNOT_SAVE_SYSTEM": "Файлы кошелька нельзя сохранять в системный раздел ОС",
+        "ERROR_CANNOT_SAVE_TOP": "Существующие файлы кошелька нельзя заменить или перезаписать",
+        "FORM_ERRORS": {
+            "CONFIRM_NOT_MATCH": "Введённые пароли не совпадают",
+            "MAX_LENGTH": "Достигнута максимальная длина названия",
+            "NAME_DUPLICATE": "Такое название уже используется",
+            "NAME_REQUIRED": "Обязательное поле"
+        },
+        "NAME": "Название кошелька",
+        "PASS": "Задайте пароль кошелька",
+        "TITLE_SAVE": "Сохраните файл кошелька."
+    },
+    "CUSTOM_ASSETS": {
+        "BUTTONS": {
+            "BUTTON1": "Создать новый актив"
+        },
+        "DROP_MENU": {
+            "LABELS": {
+                "LABEL1": "Детали актива",
+                "LABEL2": "Довыпустить",
+                "LABEL3": "Обновить",
+                "LABEL4": "Сжечь"
+            }
+        },
+        "TABLE": {
+            "LABELS": {
+                "LABEL1": "ID актива",
+                "LABEL2": "Тикер",
+                "LABEL3": "Название",
+                "LABEL4": "Макс. эмиссия",
+                "LABEL5": "Текущая эмиссия",
+                "LABEL6": "Знаков после запятой"
+            }
+        },
+        "TEXT": {
+            "EMPTY": "Нет своих активов"
+        }
+    },
+    "DEEPLINK": {
+        "BUTTONS": {
+            "BUTTON1": "Далее...",
+            "BUTTON2": "Подписать и отправить...",
+            "BUTTON3": "Закрыть",
+            "BUTTON4": "ОК"
+        },
+        "LABELS": {
+            "LABEL1": "Выберите кошелёк для действия:",
+            "LABEL10": "Операция выполнена успешно",
+            "LABEL11": "Хэш операции",
+            "LABEL12": "Ваши кошельки ещё не загрузились. Повторите действие чуть позже.",
+            "LABEL13": "Вы ещё не завершили предыдущее действие.",
+            "LABEL14": "В этом кошельке нет актива с asset_id {{assetId}}. Вы можете добавить этот актив и попробовать снова, либо выбрать другой кошелёк, где он есть.",
+            "LABEL15": "Сначала нужно войти в приложение. После этого откройте ссылку снова.",
+            "LABEL2": "Название предложения",
+            "LABEL3": "Описание",
+            "LABEL4": "Категория",
+            "LABEL5": "Цена",
+            "LABEL6": "Ссылка на превью",
+            "LABEL7": "Контакты",
+            "LABEL8": "Комментарии",
+            "LABEL9": "Комиссия транзакции"
+        }
+    },
+    "EDIT_ALIAS": {
+        "BUTTON_EDIT": "Сохранить",
+        "COMMENT": {
+            "LABEL": "Комментарий",
+            "PLACEHOLDER": "Введите комментарий"
+        },
+        "COST": "Комиссия {{value}} {{currency}}",
+        "FORM_ERRORS": {
+            "MAX_LENGTH": "Достигнута максимальная длина комментария",
+            "NO_MONEY": "Недостаточно средств для изменения комментария к псевдониму"
+        },
+        "NAME": {
+            "LABEL": "Псевдоним",
+            "PLACEHOLDER": "@ Введите псевдоним"
+        }
+    },
+    "EMIT_CUSTOM_ASSET": {
+        "BUTTONS": {
+            "BUTTON1": "Отмена",
+            "BUTTON2": "Подтвердить"
+        },
+        "LABELS": {
+            "LABEL1": "Довыпустить",
+            "LABEL2": "Сумма"
+        }
+    },
+    "ERRORS": {
+        "ACCESS_DENIED": "Доступ запрещён",
+        "ADDRESS_NOT_VALID": "Некорректный адрес",
+        "AMOUNT_GREATER_CURRENT_SUPPLY": "Сумма превышает текущую эмиссию",
+        "ASSET_HAS_NOT_BEEN_ADDED_TO_WALLET": "Актив не добавлен в кошелёк",
+        "ASSET_NOT_FOUND": "Актив не найден",
+        "BAD_ARG": "Некорректный аргумент",
+        "BAD_ARG_INVALID_PASSWORD": "Неверный пароль",
+        "BAD_ARG_WRONG_PAYMENT_ID": "Некорректный ID платежа",
+        "CANNOT_BE_GREATER_THAN_TOTAL_MAX_SUPPLY": "Не может превышать макс. эмиссию",
+        "CANT_ESTIMATE_WRAP_OPERATION_COST": "Не удалось рассчитать стоимость операции wrap, попробуйте позже",
+        "CORE_BUSY": "Внутренняя ошибка: ядро занято",
+        "DAEMON_BUSY": "Внутренняя ошибка: демон занят",
+        "DEEPLINK_FORMAT_NOT_SUPPORTED": "Этот формат ссылки не поддерживается.",
+        "FILE_EXIST": "Файл с таким именем уже существует. Введите другое имя для сохранения",
+        "FILE_NOT_FOUND": "Файл не найден",
+        "FILE_NOT_SAVED": "Нельзя сохранить файл кошелька в эту папку. Выберите другую папку.",
+        "MASTER_PASSWORD_NOT_SAVED": "Не удалось сохранить мастер-пароль. Повторите попытку перед закрытием приложения.",
+        "FILE_RESTORED": "Файл кошелька был повреждён. Ключи и кошелёк восстановлены из блокчейна",
+        "GREATER_THAN_TOTAL_MAX_SUPPLY": "Превышает макс. эмиссию",
+        "HEX_NOT_VALID": "Некорректный hex",
+        "INSUFFICIENT_FUNDS": "Недостаточно средств",
+        "INVALID_FULL_NAME_ASSET_PATTERN": "Некорректное название актива. Используйте только латинские буквы (A-Z, a–z), цифры (0–9), пробел и символы (\".,:!-()\")",
+        "INVALID_PROPOSAL": "Некорректное предложение",
+        "INVALID_TICKER_PATTERN": "Некорректный тикер. Используйте только латинские буквы (A-Z, a–z) и цифры (0–9)",
+        "MAX": "Макс. {{ max }}",
+        "MAX_DECIMAL_POINT": "Макс. знаков после запятой: {{ max }}",
+        "MAX_BYTES": "Максимальная длина: {{ max }} байт в UTF-8.",
+        "MAX_LENGTH": "Макс. длина: {{ requiredLength }}",
+        "MIN": "Мин. {{ min }}",
+        "MIN_LENGTH": "Мин. длина: {{ requiredLength }}",
+        "NOT_ENOUGH_MONEY": "Недостаточно средств на счёте",
+        "NOT_ENOUGH_OUTPUTS_TO_MIX": "Значение Mixin слишком велико для текущего состояния блокчейна — недостаточно выходов для микширования",
+        "NOT_FILE_ZANO_WALLET": "Этот файл не распознан как кошелёк Zano.",
+        "NO_MONEY": "Недостаточно средств для этой транзакции",
+        "NO_MONEY_REMOVE_OFFER": "За удаление объявления комиссия не взимается, но для защиты сети от спама на кошельке должно быть не менее {{fee}} {{currency}}",
+        "REGEXP_INVALID_PASSWORD": "Некорректный пароль. Длина от 8 до 256 символов. Разрешены: A-Z, a-z, 0-9 и ~!?@#$%^&*_+|{}[]()<>\":;'-=/.,",
+        "REQUIRED": "Обязательное поле",
+        "TO_BIG_TOTAL_SUPPLY": "Слишком большая общая эмиссия — уменьшите её или количество знаков после запятой",
+        "TRANSACTION_ERROR": "Ошибка. Транзакция не выполнена.",
+        "TRANSACTION_IS_TO_BIG": "Транзакция превышает лимит сети — отправьте сумму несколькими переводами",
+        "TRANSFER_ATTEMPT": "Нет подключения к сети Zano",
+        "TX_HAS_TOO_MANY_INPUTS": "В транзакции слишком много входов.",
+        "TX_HAS_TOO_MANY_OUTPUTS": "В транзакции слишком много выходов.",
+        "TX_IS_TOO_BIG": "Транзакция превышает лимит сети — отправьте сумму несколькими переводами",
+        "TX_TYPE_COIN_BASE": "Ошибка. Платёж не выполнен.",
+        "TX_TYPE_NEW_ALIAS": "Ошибка. Не удалось зарегистрировать псевдоним для кошелька",
+        "TX_TYPE_NEW_ALIAS_END": "Пожалуйста, попробуйте ещё раз.",
+        "TX_TYPE_NORMAL": "Ошибка. Платёж с кошелька",
+        "TX_TYPE_NORMAL_END": "не был выполнен.",
+        "TX_TYPE_NORMAL_TO": "на",
+        "TX_TYPE_UPDATE_ALIAS": "Ошибка. Не удалось изменить комментарий псевдонима для кошелька",
+        "UNKNOWN": "Неизвестная ошибка",
+        "WALLET_RPC_ERROR_CODE_NOT_ENOUGH_MONEY": "Недостаточно средств для этой транзакции",
+        "WALLET_WATCH_ONLY_NOT_SUPPORTED": "Кошельки только для просмотра можно открыть только через simplewallet",
+        "WALLET_WRONG_ID": "Некорректный ID кошелька",
+        "WRAP_SERVICE_IS_INACTIVE": "Сервис Wrap сейчас недоступен",
+        "WRONG_PASSWORD": "Неверный пароль",
+        "WRONG_PASSWORD_MUST_BE": "Неверный пароль. Пароль должен быть"
+    },
+    "ESTIMATE_TIME": {
+        "LESS_THAN_MINUTE": "< 1 мин",
+        "NA": "Н/Д",
+        "UNITS": {
+            "DAY": "дн.",
+            "HOUR": "ч.",
+            "MIN": "мин"
+        }
+    },
+    "EXPORT_HISTORY": {
+        "CANCEL": "Отмена",
+        "EXPORT": "Экспортировать в файл...",
+        "EXPORT_BUTTON": "Экспорт истории...",
+        "FILTER": "Скрыть POS-транзакции",
+        "FORMAT": "Формат",
+        "SAVED_FILE": "Выберите путь для сохранения истории транзакций ",
+        "TITLE": "Экспорт истории кошелька",
+        "TOOLTIP": "Экспортировать историю транзакций в файл"
+    },
+    "HISTORY": {
+        "ADDRESS": "Адрес",
+        "AMOUNT": "Сумма",
+        "DATE": "Дата",
+        "DETAILS": {
+            "COMMENT": "Комментарий",
+            "CONFIRMATION": "Подтверждений",
+            "HEIGHT": "Высота блока",
+            "ID": "ID транзакции",
+            "INPUTS": "Входы",
+            "OUTPUTS": "Выходы",
+            "PAYMENT_ID": "ID платежа"
+        },
+        "FEE": "Комиссия",
+        "HIDDEN": "Скрыто",
+        "LOCK_TOOLTIP": "Заблокировано до {{date}}",
+        "NO_FEE": "Без комиссии",
+        "RECEIVED": "Получено",
+        "SEND": "Отправлено",
+        "STATUS": "Статус",
+        "STATUS_TOOLTIP": "Подтверждений: {{current}}/{{total}}",
+        "TYPE_MESSAGES": {
+            "CANCEL_CONTRACT": "Отмена и возврат залогов",
+            "COMPLETE_BUYER": "Контракт завершён",
+            "COMPLETE_SELLER": "Контракт завершён",
+            "CREATE_ALIAS": "Комиссия за создание псевдонима",
+            "CREATE_CONTRACT": "Предложение контракта",
+            "HIDDEN": "скрыто",
+            "NULLIFY_CONTRACT": "Сжигание залогов",
+            "PLEDGE_CONTRACT": "Залог по контракту",
+            "POS_REWARD": "Награда POS",
+            "POW_REWARD": "Награда POW",
+            "PROPOSAL_CANCEL_CONTRACT": "Запрос на отмену",
+            "SERVICE_TRANSACTIONS": "Служебные транзакции",
+            "UNDEFINED": "Не определено",
+            "UPDATE_ALIAS": "Комиссия за изменение псевдонима"
+        }
+    },
+    "LOGIN": {
+        "BUTTON_NEXT": "Далее",
+        "BUTTON_RESET": "Сбросить",
+        "BUTTON_SKIP": "Пропустить",
+        "DIALOGS": {
+            "CONFIRMATION": {
+                "RESET": {
+                    "MESSAGE": "Это безвозвратно удалит все конфиденциальные данные на этом устройстве и сбросит приложение к исходному состоянию. Действие нельзя отменить.",
+                    "SUBMIT_BUTTON": "Сбросить данные",
+                    "TITLE": "Сбросить данные приложения?"
+                }
+            }
+        },
+        "FORM_ERRORS": {
+            "CONFIRM_REQUIRED": "Требуется подтверждение",
+            "INVALID_PASS": "Неверный пароль",
+            "MISMATCH": "Пароли не совпадают",
+            "PASS_REQUIRED": "Введите пароль",
+            "WRONG_PASSWORD": "Неверный пароль"
+        },
+        "INCORRECT_PASSWORD": "Неверный пароль",
+        "MASTER_PASS": "Мастер-пароль",
+        "SETUP_CONFIRM_PASS": "Подтвердите пароль",
+        "SETUP_MASTER_PASS": "Настройка мастер-пароля"
+    },
+    "LOG_ITEMS": {
+        "LABEL1": "Без логов",
+        "LABEL2": "Минимальный — только критические события",
+        "LABEL3": "Базовый — основные действия приложения",
+        "LABEL4": "Подробный — рекомендуется для отладки",
+        "LABEL5": "Расширенный — может содержать личные данные, не передавайте третьим лицам",
+        "LABEL6": "Максимальный — может содержать личные данные, не передавайте третьим лицам"
+    },
+    "MAIN": {
+        "BUTTON_NEW_WALLET": "Создать новый кошелёк",
+        "BUTTON_OPEN_WALLET": "Открыть существующий кошелёк",
+        "BUTTON_RESTORE_BACKUP": "Восстановить из резервной копии",
+        "CHOOSE_PATH": "Выберите путь",
+        "HELP": "Как создать кошелёк?",
+        "TITLE": "Создайте или откройте кошелёк, чтобы начать работу с Zano"
+    },
+    "MESSAGES": {
+        "ADDRESS": "Адрес",
+        "MESSAGE": "Сообщение",
+        "SEND_BUTTON": "Отправить",
+        "SEND_PLACEHOLDER": "Введите сообщение..."
+    },
+    "MIGRATE_WALLET_TO_ZARCANUM": {
+        "BUTTON1": "Перевести",
+        "LINK1": "Что это значит?",
+        "TEXT1": "Найдено выходов: {{ total_bare_outs }} на общую сумму {{ total_amount }} ZANO.",
+        "TEXT2": "Их можно перевести за {{ txs_count }} транзакций, общая комиссия составит {{ expected_total_fee }}.",
+        "TITLE": "Переход кошелька на Zarcanum"
+    },
+    "MODALS": {
+        "ADD_TOKEN": "Добавить токен",
+        "CANCEL": "Отмена",
+        "ERROR": "Ошибка",
+        "INFO": "Информация",
+        "OK": "ОК",
+        "SUCCESS": "Успешно"
+    },
+    "MY_ALIASES_DIALOG": {
+        "BUTTON1": "Закрыть",
+        "TITLE": "Мои псевдонимы"
+    },
+    "OPEN_WALLET": {
+        "BUTTON": "Открыть кошелёк",
+        "FILE_NOT_FOUND1": "Файл кошелька не найден",
+        "FILE_NOT_FOUND2": "<br/><br/> Возможно, он был переименован или перемещён. <br/> Чтобы открыть его, нажмите кнопку «Открыть кошелёк».",
+        "FORM_ERRORS": {
+            "MAX_LENGTH": "Достигнута максимальная длина названия",
+            "NAME_DUPLICATE": "Такое название уже используется",
+            "NAME_REQUIRED": "Укажите название"
+        },
+        "MODAL": {
+            "LABEL": "Пароль от этого кошелька",
+            "NOT_FOUND": "Не найден",
+            "OPEN": "Открыть кошелёк",
+            "SKIP": "Пропустить",
+            "TITLE": "Введите пароль кошелька"
+        },
+        "NAME": "Название кошелька",
+        "PASS": "Пароль кошелька",
+        "WITH_ADDRESS_ALREADY_OPEN": "Кошелёк с таким адресом уже открыт"
+    },
+    "PLACEHOLDERS": {
+        "ADDRESS_PLACEHOLDER": "Введите адрес",
+        "AMOUNT_PLACEHOLDER": "Введите сумму",
+        "COMMENT_PLACEHOLDER": "Введите комментарий",
+        "CONFIRM_WALLET_PASSWORD_PLACEHOLDER": "Подтвердите пароль кошелька",
+        "DEPOSIT_PLACEHOLDER": "Введите сумму залога",
+        "DESCRIPTION_PLACEHOLDER": "Введите описание",
+        "FEE_PLACEHOLDER": "Введите комиссию",
+        "MASTER_PASS_PLACEHOLDER": "Введите мастер-пароль",
+        "NAME_PLACEHOLDER": "Введите имя",
+        "NOTES_PLACEHOLDER": "Введите заметки",
+        "PASSWORD_PLACEHOLDER": "Введите пароль",
+        "PASS_PLACEHOLDER": "Введите мастер-пароль",
+        "PLACEHOLDER_CONFIRM": "Подтвердите новый пароль",
+        "PLACEHOLDER_NEW": "Введите новый пароль",
+        "PLACEHOLDER_OLD": "Введите текущий пароль",
+        "PURCHASE_PAYMENT_PLACEHOLDER": "Введите ID платежа",
+        "SEED_PASSWORD_PLACEHOLDER": "Введите пароль сид-фразы",
+        "SEED_PHRASE_PLACEHOLDER": "Введите сид-фразу",
+        "SELLER_DEPOSIT_PLACEHOLDER": "Введите залог продавца",
+        "SELLER_PLACEHOLDER": "Введите адрес продавца",
+        "WALLET_NAME_PLACEHOLDER": "Введите название кошелька",
+        "WALLET_PASSWORD_PLACEHOLDER": "Введите пароль кошелька"
+    },
+    "POS_ESTIMATE_CARD": {
+        "ATTEMPT_LABEL": "Попытка:",
+        "ESTIMATE_LABEL": "Ориентировочное время до нахождения блока:"
+    },
+    "PROGRESS": {
+        "ADD_WALLET": "Добавить кошелёк",
+        "CREATE_WALLET": "Создать кошелёк",
+        "RESTORE_WALLET": "Восстановить из копии",
+        "SELECT_LOCATION": "Выбрать расположение"
+    },
+    "PURCHASE": {
+        "ACCEPT_STATE_WAIT_BIG": "Контракт запущен",
+        "AMOUNT": "Сумма",
+        "BURN_PROPOSAL": "Залоги сожжены",
+        "BUTTON_CANCEL_BUYER": "Отменить и вернуть залоги",
+        "BUTTON_CANCEL_SELLER": "Подтвердить и вернуть залоги",
+        "BUTTON_IGNORE": "Игнорировать и скрыть",
+        "BUTTON_MAKE_PLEDGE": "Принять и внести залог",
+        "BUTTON_NOT_CANCEL": "Игнорировать запрос",
+        "BUTTON_NULLIFY": "Расторгнуть и сжечь залоги",
+        "BUTTON_NULLIFY_SHORT": "Сжечь",
+        "BUTTON_RECEIVED": "Завершить и вернуть залоги",
+        "BUYER_DEPOSIT": "Залог покупателя",
+        "CANCEL": "Отмена",
+        "COMMENT": "Комментарий",
+        "DEALS_CANCELED_WAIT": "Идёт отмена",
+        "DESCRIPTION": "Описание",
+        "DETAILS": "Дополнительно",
+        "FEE": "Комиссия",
+        "FORM_ERRORS": {
+            "ALIAS_NOT_VALID": "Некорректный псевдоним",
+            "AMOUNT_REQUIRED": "Укажите сумму",
+            "AMOUNT_ZERO": "Сумма не может быть равна нулю",
+            "COMMENT_MAXIMUM": "Достигнута максимальная длина поля",
+            "DESC_MAXIMUM": "Достигнута максимальная длина поля",
+            "DESC_REQUIRED": "Укажите описание",
+            "SELLER_DEPOSIT_REQUIRED": "Укажите залог продавца",
+            "SELLER_NOT_VALID": "Некорректный адрес",
+            "SELLER_REQUIRED": "Укажите адрес",
+            "SELLER_SAME": "Используйте другой кошелёк",
+            "YOUR_DEPOSIT_REQUIRED": "Укажите залог"
+        },
+        "HOUR": "час",
+        "HOURS": "часов",
+        "IGNORED_ACCEPT": "Предложение контракта проигнорировано",
+        "IGNORED_CANCEL": "Запрос на отмену контракта проигнорирован",
+        "NEED_MONEY": "Недостаточно средств для этой транзакции",
+        "NULLIFY_QUESTION": "Вы уверены, что хотите сжечь оба залога?",
+        "PAYMENT": "ID платежа",
+        "PROGRESS_COMPLETE": "Завершено",
+        "PROGRESS_NEW": "Новая покупка",
+        "PROGRESS_RECEIVE": "Ответ получен",
+        "PROGRESS_WAIT": "Ожидание ответа",
+        "SAME_AMOUNT": "Та же сумма",
+        "SELLER": "Продавец",
+        "SELLER_DEPOSIT": "Залог продавца",
+        "SEND_BUTTON": "Отправить",
+        "SEND_CANCEL_PROPOSAL": "Запрос на отмену отправлен",
+        "STATUS_MESSAGES": {
+            "BEING_CANCELLED": "Идёт отмена контракта",
+            "CANCELLED": "Контракт отменён",
+            "COMPLETED": "Контракт завершён",
+            "EXPIRED": "Срок предложения контракта истёк",
+            "IGNORED_BUYER": "Предложение контракта проигнорировано",
+            "IGNORED_CANCEL_BUYER": "Запрос на отмену контракта проигнорирован",
+            "IGNORED_CANCEL_SELLER": "Продавец проигнорировал ваш запрос на отмену контракта",
+            "IGNORED_SELLER": "Продавец проигнорировал ваше предложение контракта",
+            "NEW_PURCHASE": "Новая покупка",
+            "NOT_RECEIVED": "Доставка не состоялась",
+            "NULLIFIED": "Все залоги сожжены",
+            "PROPOSAL_CANCEL_BUYER": "Получен запрос на отмену",
+            "PROPOSAL_CANCEL_SELLER": "Отправлен запрос на отмену",
+            "WAITING_BUYER": "Получено предложение контракта",
+            "WAITING_CONFIRMATION": "Ожидание подтверждения залогов",
+            "WAITING_DELIVERY": "Ожидание доставки",
+            "WAITING_SELLER": "Ожидание ответа"
+        },
+        "SUCCESS_FINISH_PROPOSAL": "Контракт завершён",
+        "WAITING_TIME": "Время на ответ",
+        "WAITING_TIME_QUESTION": "Вы уверены, что хотите отменить контракт?",
+        "YOUR_DEPOSIT": "Ваш залог"
+    },
+    "RESTORE_WALLET": {
+        "BUTTON_CREATE": "Создать кошелёк",
+        "BUTTON_SELECT": "Выбрать папку для кошелька",
+        "CHOOSE_PATH": "Выберите путь",
+        "CONFIRM": "Подтвердите пароль кошелька",
+        "FORM_ERRORS": {
+            "CONFIRM_NOT_MATCH": "Пароли не совпадают",
+            "INCORRECT_PASSWORD": "Неверный пароль",
+            "KEY_NOT_VALID": "Некорректный ключ",
+            "KEY_REQUIRED": "Введите ключ",
+            "MAX_LENGTH": "Достигнута максимальная длина названия",
+            "NAME_DUPLICATE": "Такое название уже используется",
+            "NAME_REQUIRED": "Укажите название кошелька",
+            "PASSWORD_SEED_PHRASE_INCORRECT": "Неверный пароль для этой сид-фразы",
+            "SEED_PHRASE_IS_NO_VALID": "Некорректная сид-фраза."
+        },
+        "LABEL_NAME": "Название кошелька",
+        "LABEL_PHRASE_KEY": "Сид-фраза / ключ просмотра",
+        "NOT_CORRECT_FILE_OR_PASSWORD": "Неверный файл кошелька или не совпадает пароль",
+        "OK": "ОК",
+        "PASS": "Задайте пароль кошелька",
+        "SEED_PASSWORD": "Пароль сид-фразы"
+    },
+    "SEED_PHRASE": {
+        "BUTTON_COPIED": "Скопировано",
+        "BUTTON_COPY": "Копировать",
+        "BUTTON_CREATE_ACCOUNT": "Создать кошелёк",
+        "TITLE": "Сохраните сид-фразу в надёжном месте. Если вы её потеряете, восстановить доступ к кошельку будет невозможно."
+    },
+    "SEND": {
+        "ADDRESS": "Адрес",
+        "AMOUNT": "Сумма",
+        "ASSET": "Актив",
+        "BUTTON": "Отправить",
+        "COMMENT": "Комментарий",
+        "DESTINATION": "Получатель",
+        "DETAILS": "Дополнительно",
+        "DUPLICATE": "Дублировать",
+        "ERROR_CODES": {
+            "NOT_ENOUGH_MONEY": "Недостаточно средств для этой транзакции"
+        },
+        "FEE": "Комиссия",
+        "FORM": {
+            "HINTS": {
+                "LABEL1": "Доступно"
+            }
+        },
+        "FORM_ERRORS": {
+            "ADDRESS_NOT_VALID": "Некорректный адрес",
+            "ADDRESS_REQUIRED": "Укажите адрес",
+            "ALIAS_NOT_FOUND": "Псевдоним не найден",
+            "ALIAS_NOT_VALID": "Некорректный псевдоним",
+            "AMOUNT_REQUIRED": "Укажите сумму",
+            "AMOUNT_ZERO": "Сумма равна нулю",
+            "FEE_MINIMUM": "Минимальная комиссия: {{fee}}",
+            "FEE_REQUIRED": "Укажите размер комиссии.",
+            "GREAT_THAN_UNWRAPPED_COINS": "Сумма превышает доступное количество ERC20-токенов",
+            "INTEGRATED_PAYMENT_ID_IS_INVALID": "Некорректный встроенный ID платежа, обратитесь в поддержку Zano",
+            "LESS_THAN_ZANO_NEEDED": "Слишком маленькая сумма для покрытия комиссии ERC20",
+            "MAX_DESTINATIONS": "Максимум получателей: {{ max }}",
+            "MAX_LENGTH": "Достигнута максимальная длина комментария",
+            "MUST_BE_GREATER_THAN_ZERO": "Значение должно быть больше нуля",
+            "WRAP_INFO_NULL": "Не удалось запросить статус wrap"
+        },
+        "HIDE": "Сохранять адрес получателя",
+        "INCLUDE_SENDER_ADDRESS": "Показать мой адрес получателю",
+        "MIXIN": "Mixin",
+        "REMOVE": "Удалить",
+        "SUCCESS_SENT": "Транзакция отправлена",
+        "WRAP": {
+            "ESTIMATE": "Расчёт транзакции",
+            "FEE": "Комиссия сети Ethereum:",
+            "MAIN_TEXT": "Эта транзакция создаст wZano («Wrapped Zano») и отправит их на указанный адрес в сети Ethereum.",
+            "TITLE": "Wrap",
+            "WILL_RECEIVE": "Вы получите:",
+            "ZANO": "ZANO",
+            "wZANO": "wZANO"
+        }
+    },
+    "SEND_DETAILS_MODAL": {
+        "TITLE1": "Транзакция",
+        "TITLE2": "Детали транзакции"
+    },
+    "SETTINGS": {
+        "APP_LOCK": {
+            "TIME1": "5 мин",
+            "TIME2": "15 мин",
+            "TIME3": "1 час",
+            "TIME4": "Никогда",
+            "TITLE": "Блокировать приложение через:"
+        },
+        "APP_LOG_TITLE": "Уровень логирования:",
+        "LOG_FILES": {
+            "LABEL": "Размер логов:",
+            "CALCULATING": "Подсчёт…",
+            "SIZE_UNAVAILABLE": "Размер недоступен",
+            "RETRY": "Повторить",
+            "CLEAR": "Очистить логи…",
+            "CLEARING": "Очистка…",
+            "CONFIRM_TITLE": "Очистить файлы логов?",
+            "CONFIRM_MESSAGE": "Будет удалено около {{size}} логов. Старые логи больше не будут доступны для диагностики. Ваши кошельки и история транзакций не пострадают.",
+            "CONFIRM_MESSAGE_UNKNOWN_SIZE": "Файлы логов приложения будут очищены. Старые логи больше не будут доступны для диагностики. Ваши кошельки и история транзакций не пострадают.",
+            "CONFIRM_CLEAR": "Очистить логи",
+            "ERROR": "Не удалось очистить все файлы логов. Попробуйте ещё раз."
+        },
+        "CURRENCY_TITLE": "Валюта",
+        "DARK_THEME": "Тёмная тема",
+        "FORM": {
+            "ZANO_COMPANION": {
+                "LABELS": {
+                    "LABEL1": "Zano Companion",
+                    "LABEL2": "Секретный ключ",
+                    "LABEL3": "Порт",
+                    "LABEL4": "(Требуется мастер-пароль)"
+                }
+            }
+        },
+        "FORM_ERRORS": {
+            "CONFIRM_NOT_MATCH": "Пароли не совпадают",
+            "CURRENT_PASS_NOT_MATCH": "Текущий пароль указан неверно",
+            "PASS_REQUIRED": "Введите пароль"
+        },
+        "GRAY_THEME": "Серая тема",
+        "LANGUAGE": {
+            "DE": "Deutsch",
+            "EN": "English",
+            "FR": "Français",
+            "ID": "Indonesian",
+            "IT": "Italiano",
+            "PT": "Português",
+            "RU": "Русский",
+            "TITLE": "Язык"
+        },
+        "LAST_BUILD": "Текущая сборка: {{value}}",
+        "MASTER_PASSWORD": {
+            "BUTTON": "Сохранить",
+            "CONFIRM": "Подтвердите пароль",
+            "NEW": "Новый пароль",
+            "OLD": "Текущий пароль",
+            "TITLE1": "Установить мастер-пароль",
+            "TITLE2": "Изменить мастер-пароль"
+        },
+        "NOTIFICATIONS": "Уведомления",
+        "SCALE": {
+            "100": "Масштаб 100%",
+            "125": "Масштаб 125%",
+            "150": "Масштаб 150%",
+            "75": "Масштаб 75%",
+            "TITLE": "Масштаб интерфейса"
+        },
+        "SECRET_WAS_COPIED": "Секретный ключ скопирован",
+        "SETTINGS_SAVED": "Настройки обновлены.",
+        "SHOW_BALANCE": "Показывать баланс",
+        "TITLE": "Настройки",
+        "USE_TOR_TO_RELAY_TRANSACTIONS": "Отправлять транзакции через TOR"
+    },
+    "SIDEBAR": {
+        "ACCOUNT": {
+            "MESSAGES": "Новые предложения / сообщения",
+            "STAKING": "Стейкинг",
+            "SYNCING": "Синхронизация кошелька"
+        },
+        "ADD_NEW": "Добавить кошелёк",
+        "CONTACTS": "Контакты",
+        "CONTACTS_TOOLTIP": "Контакты доступны только при включённом мастер-пароле",
+        "LOG_OUT": "Выйти",
+        "LOG_OUT_TOOLTIP": "Выход доступен только при включённом мастер-пароле",
+        "SETTINGS": "Настройки",
+        "SYNCHRONIZATION": {
+            "COMPLETE": "Синхронизировано",
+            "DOWNLOADING": "Загрузка",
+            "ERROR": "Системная ошибка",
+            "LOADING": "Загрузка данных блокчейна",
+            "LOGGING_OUT": "Выход",
+            "MB": "МБ",
+            "OFFLINE": "Не в сети",
+            "ONLINE": "В сети",
+            "SLASH": "/",
+            "SYNCING": "Синхронизация блокчейна"
+        },
+        "TITLE": "Кошельки",
+        "UPDATE": {
+            "CRITICAL": "Критическое обновление",
+            "CRITICAL_HINT": "Критическое обновление",
+            "CRITICAL_TOOLTIP": "<span class=\"critical-update\">Доступно критическое обновление.</span><i class=\"icon\"></i><span>Настоятельно рекомендуется обновиться!</span>",
+            "IMPORTANT": "Важное обновление",
+            "IMPORTANT_HINT": "Важное обновление",
+            "IMPORTANT_TOOLTIP": "<span class=\"important-update\">Скачайте обновление.</span><br><span>Важное обновление!</span>",
+            "STANDARD": "Доступно обновление",
+            "STANDARD_TOOLTIP": "Доступно обновление",
+            "TIME": "Системное время отличается от сети",
+            "TIME_TOOLTIP": "<span class=\"wrong-time\">Неверное системное время!</span><br><span>Проверьте и исправьте системные часы.</span>"
+        }
+    },
+    "STAKING": {
+        "GROUP": {
+            "DAY": "День",
+            "MONTH": "Месяц",
+            "WEEK": "Неделя"
+        },
+        "PERIOD": {
+            "ALL": "Всё время",
+            "MONTH1": "1 месяц",
+            "MONTH3": "3 месяца",
+            "MONTH6": "6 месяцев",
+            "WEEK1": "1 неделя",
+            "WEEK2": "2 недели",
+            "YEAR": "1 год"
+        },
+        "SWITCH": {
+            "OFF": "ВЫКЛ",
+            "ON": "ВКЛ"
+        },
+        "TITLE": "Стейкинг",
+        "TITLE_GROUP": "Группировка:",
+        "TITLE_PENDING": "Ожидается",
+        "TITLE_PERIOD": "Период:",
+        "TITLE_TOTAL": "Всего",
+        "WALLET_STAKING_ON": "Стейкинг {{ value }} включён"
+    },
+    "SUCCESS_SWEEP_BARE_OUTS": {
+        "DETAILS": "Успешно отправлено транзакций: {{ txs_sent }}, переведено старых выходов: {{ bare_outs_swept }}, монет: {{ amount_swept }}, потрачено на комиссии: {{ fee_spent }}."
+    },
+    "SWAP": {
+        "BUTTONS": {
+            "BUTTON1": "Создать обмен",
+            "BUTTON2": "Подтвердить обмен"
+        }
+    },
+    "SWAP_PROPOSAL_HEX": {
+        "BREADCRUMBS": {
+            "ITEM1": "Обмен",
+            "ITEM2": "Hex-предложение обмена"
+        },
+        "FORM": {
+            "BUTTONS": {
+                "BUTTON1": "Копировать",
+                "BUTTON2": "Закрыть"
+            },
+            "LABELS": {
+                "LABEL1": "Hex-предложение обмена"
+            },
+            "PLACEHOLDERS": {
+                "PLACEHOLDER1": "Введите hex-предложение обмена"
+            }
+        },
+        "MODALS": {
+            "CONFIRM_MODAL": {
+                "BUTTONS": {
+                    "CLOSE": "Вернуться к предложению",
+                    "SUBMIT": "Закрыть"
+                },
+                "MESSAGE": "Убедитесь, что вы сохранили текст предложения обмена — потом его нельзя будет посмотреть снова",
+                "TITLE": "Вы уверены, что хотите покинуть эту страницу?"
+            }
+        }
+    },
+    "SYNC_MODAL": {
+        "BUTTONS": {
+            "BUTTON1": "ОК"
+        },
+        "LABELS": {
+            "LABEL1": "Это действие недоступно во время синхронизации..."
+        }
+    },
+    "TOR_LIB_STATE": {
+        "STATE_CREATING_STREAM": "Создание потока",
+        "STATE_DOWNLOADING_CONSENSUS": "Загрузка консенсуса",
+        "STATE_FAILED": "Не удалось создать поток",
+        "STATE_INITIALIZING": "Инициализация",
+        "STATE_MAKING_TUNNEL_A": "Построение туннеля A",
+        "STATE_MAKING_TUNNEL_B": "Построение туннеля B",
+        "STATE_SENDING": "Отправка транзакции",
+        "STATE_SEND_FAILED": "Ошибка отправки",
+        "STATE_SENT_SUCCESS": "Успешно отправлено!",
+        "STATE_SUCCESS": "Поток успешно создан"
+    },
+    "TRANSFER_ALIAS": {
+        "ADDRESS": {
+            "LABEL": "Кому передать",
+            "PLACEHOLDER": "Введите адрес"
+        },
+        "BUTTON_CANCEL": "Отмена",
+        "BUTTON_TRANSFER": "Передать",
+        "COMMENT": {
+            "LABEL": "Комментарий",
+            "PLACEHOLDER": "Введите комментарий"
+        },
+        "COST": "Комиссия за передачу {{value}} {{currency}}",
+        "FORM_ERRORS": {
+            "ALIAS_EXISTS": "У этого кошелька уже есть псевдоним",
+            "NO_MONEY": "Недостаточно средств для передачи псевдонима",
+            "WRONG_ADDRESS": "Кошелёк с таким адресом не найден"
+        },
+        "NAME": {
+            "LABEL": "Псевдоним",
+            "PLACEHOLDER": "@ Введите псевдоним"
+        },
+        "REQUEST_SEND_REG": "Псевдоним будет передан в течение 10 минут"
+    },
+    "UPDATE_CUSTOM_ASSET": {
+        "BUTTONS": {
+            "BUTTON1": "Отмена",
+            "BUTTON2": "Подтвердить"
+        },
+        "LABELS": {
+            "LABEL1": "Обновить актив",
+            "LABEL2": "Владелец"
+        }
+    },
+    "WALLET": {
+        "AVAILABLE_BALANCE": "Доступно",
+        "CONFIRM": {
+            "MESSAGE": "Чтобы снова получить к нему доступ, его придётся добавить заново",
+            "TITLE": "Удалить кошелёк из списка?"
+        },
+        "DETAILS": "Детали",
+        "LOCK": "Заблокировать",
+        "LOCKED_BALANCE": "Заблокировано",
+        "LOCKED_BALANCE_LINK": "Что это значит?",
+        "MIGRATE": {
+            "BUTTON1": "Подробнее",
+            "BUTTON2": "Перевести",
+            "TEXT1": "В кошельке есть выходы до перехода на Zarcanum"
+        },
+        "MODAL_WHITELIST_ASSET": {
+            "FIELD_TITLE": "ID актива",
+            "FORM_ERRORS": {
+                "ERROR1": "Некорректный ID актива",
+                "ERROR2": "Актив уже в белом списке."
+            },
+            "TITLE": "Добавить актив в белый список"
+        },
+        "REGISTER_ALIAS": "Создать псевдоним",
+        "TABS": {
+            "ASSETS": "Мои активы",
+            "CONTRACTS": "Контракты",
+            "CONTROL_ASSETS": "Управление активами",
+            "HISTORY": "История",
+            "MESSAGES": "Сообщения",
+            "P2P_SWAP": "P2P Обмен",
+            "RECEIVE": "Получить",
+            "SEND": "Отправить",
+            "STAKING": "Стейкинг"
+        },
+        "TOOLTIPS": {
+            "CLOSE": "Закрыть",
+            "EDIT_ALIAS": "Изменить псевдоним",
+            "HIDE_BALANCE": "Скрыть баланс",
+            "REMOVE": "Удалить кошелёк",
+            "SETTINGS": "Настройки",
+            "SHOW_BALANCE": "Показать баланс",
+            "TRANSFER_ALIAS": "Передать псевдоним",
+            "WHITELIST_ASSET": "Добавить актив в белый список"
+        }
+    },
+    "WALLET_CARD": {
+        "ARIA_LABEL1": "Прогресс синхронизации кошелька"
+    },
+    "WALLET_DETAILS": {
+        "BUTTON_REMOVE": "Удалить кошелёк",
+        "BUTTON_SAVE": "Сохранить",
+        "CREATE_PASSWORD_SECURE": "Задайте пароль для защиты сид-фразы",
+        "FORM": {
+            "ADD_PASSPHRASE": "Добавить кодовую фразу",
+            "CONFIRM_PASSWORD": "Подтвердите пароль",
+            "GENERATE_SECURE_SEED": "Создать защищённый сид",
+            "GENERATE_SECURED_SEED": "Создать защищённый сид",
+            "GENERATE_UNSECURED_SEED": "Создать обычный сид",
+            "SECURED_SEED_WILL_REQUIRE": "Для восстановления защищённого сида потребуется этот пароль."
+        },
+        "FORM_ERRORS": {
+            "MAX_LENGTH": "Достигнута максимальная длина названия",
+            "NAME_DUPLICATE": "Такое название уже используется",
+            "NAME_REQUIRED": "Укажите название",
+            "PASSWORDS_DONT_MATCH": "Введённые пароли не совпадают"
+        },
+        "INFO": "инфо",
+        "LABEL_FILE_LOCATION": "Расположение файла кошелька",
+        "LABEL_NAME": "Название кошелька",
+        "LABEL_SEED_PHRASE": "Сид-фраза",
+        "REMEMBER_YOU_WILL_REQUIRE": "Для восстановления защищённого сида потребуется пароль.",
+        "RESYNC_WALLET": "Пересинхронизировать данные кошелька",
+        "RESYNC_WALLET_BUTTON": "Пересинхронизировать",
+        "SEED_IS_SECURED": "Сид защищён",
+        "SEED_IS_UNSECURED": "Сид не защищён",
+        "SEED_PHRASE_HINT": "Нажмите, чтобы показать сид-фразу",
+        "WALLET_OPTIONS": "Параметры кошелька...",
+        "WHITELIST_ASSET": "Добавить актив в белый список"
+    }
+}

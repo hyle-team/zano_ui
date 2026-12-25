@@ -984,6 +984,7 @@
             "ID": "Indonesian",
             "IT": "Italian",
             "PT": "Portuguese",
+            "RU": "Русский",
             "TITLE": "Language"
         },
         "LAST_BUILD": "Current build: {{value}}",
