@@ -435,19 +435,27 @@ export class BackendService {
     }
 
     getSmartWalletInfo({ wallet_id, seed_password }, callback): void {
-        this.runCommand(Commands.get_smart_wallet_info, { wallet_id: +wallet_id, seed_password: this.encodePassword(seed_password) }, callback);
+        this.runCommand(
+            Commands.get_smart_wallet_info,
+            { wallet_id: +wallet_id, seed_password_base64: this.encodePassword(seed_password) },
+            callback
+        );
     }
 
-    getSeedPhraseInfo(param, callback): void {
-        this.runCommand(Commands.get_seed_phrase_info, { ...param, seed_password: this.encodePassword(param.seed_password) }, callback);
+    getSeedPhraseInfo({ seed_phrase, seed_password }, callback): void {
+        this.runCommand(Commands.get_seed_phrase_info, { seed_phrase, seed_password_base64: this.encodePassword(seed_password) }, callback);
     }
 
     runWallet(wallet_id, callback?): void {
         this.runCommand(Commands.run_wallet, { wallet_id: +wallet_id }, callback);
     }
 
-    isValidRestoreWalletText(param, callback): void {
-        this.runCommand(Commands.is_valid_restore_wallet_text, { ...param, seed_password: this.encodePassword(param.seed_password) }, callback);
+    isValidRestoreWalletText({ seed_phrase, seed_password }, callback): void {
+        this.runCommand(
+            Commands.is_valid_restore_wallet_text,
+            { seed_phrase, seed_password_base64: this.encodePassword(seed_password) },
+            callback
+        );
     }
 
     restoreWallet(path, pass, seed_phrase, seed_pass, callback): void {

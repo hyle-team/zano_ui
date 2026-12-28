@@ -55,13 +55,13 @@ describe('BackendService password transport', () => {
         it(`preserves ${name} across seed phrase requests`, () => {
             const walletParams = { wallet_id: 7, seed_password: password };
             const seedParams = { seed_phrase: seedPhrase, seed_password: password };
-            expectRequest(Commands.get_smart_wallet_info, { wallet_id: 7, seed_password: encoded }, () => {
+            expectRequest(Commands.get_smart_wallet_info, { wallet_id: 7, seed_password_base64: encoded }, () => {
                 service.getSmartWalletInfo(walletParams, callback);
             });
-            expectRequest(Commands.get_seed_phrase_info, { seed_phrase: seedPhrase, seed_password: encoded }, () => {
+            expectRequest(Commands.get_seed_phrase_info, { seed_phrase: seedPhrase, seed_password_base64: encoded }, () => {
                 service.getSeedPhraseInfo(seedParams, callback);
             });
-            expectRequest(Commands.is_valid_restore_wallet_text, { seed_phrase: seedPhrase, seed_password: encoded }, () => {
+            expectRequest(Commands.is_valid_restore_wallet_text, { seed_phrase: seedPhrase, seed_password_base64: encoded }, () => {
                 service.isValidRestoreWalletText(seedParams, callback);
             });
             expect(walletParams).toEqual({ wallet_id: 7, seed_password: password });
