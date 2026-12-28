@@ -745,7 +745,7 @@ class BackendService {
   generateWallet(path, pass, callback) {
     const params = {
       path: path,
-      pass: this.encodePassword(pass)
+      pass_base64: this.encodePassword(pass)
     };
     this.runCommand(Commands.generate_wallet, params, callback);
   }
@@ -757,7 +757,7 @@ class BackendService {
   openWallet(path, pass, txs_to_return, testEmpty, callback) {
     const params = {
       path: path,
-      pass: this.encodePassword(pass),
+      pass_base64: this.encodePassword(pass),
       txs_to_return: txs_to_return
     };
     params['testEmpty'] = !!testEmpty;
@@ -776,13 +776,17 @@ class BackendService {
   }, callback) {
     this.runCommand(Commands.get_smart_wallet_info, {
       wallet_id: +wallet_id,
-      seed_password: this.encodePassword(seed_password)
+      seed_password_base64: this.encodePassword(seed_password)
     }, callback);
   }
 
-  getSeedPhraseInfo(param, callback) {
-    this.runCommand(Commands.get_seed_phrase_info, { ...param,
-      seed_password: this.encodePassword(param.seed_password)
+  getSeedPhraseInfo({
+    seed_phrase,
+    seed_password
+  }, callback) {
+    this.runCommand(Commands.get_seed_phrase_info, {
+      seed_phrase,
+      seed_password_base64: this.encodePassword(seed_password)
     }, callback);
   }
 
@@ -792,9 +796,13 @@ class BackendService {
     }, callback);
   }
 
-  isValidRestoreWalletText(param, callback) {
-    this.runCommand(Commands.is_valid_restore_wallet_text, { ...param,
-      seed_password: this.encodePassword(param.seed_password)
+  isValidRestoreWalletText({
+    seed_phrase,
+    seed_password
+  }, callback) {
+    this.runCommand(Commands.is_valid_restore_wallet_text, {
+      seed_phrase,
+      seed_password_base64: this.encodePassword(seed_password)
     }, callback);
   }
 
@@ -802,8 +810,8 @@ class BackendService {
     const params = {
       seed_phrase: seed_phrase,
       path: path,
-      pass: this.encodePassword(pass),
-      seed_pass: this.encodePassword(seed_pass)
+      pass_base64: this.encodePassword(pass),
+      seed_pass_base64: this.encodePassword(seed_pass)
     };
     this.runCommand(Commands.restore_wallet, params, callback);
   }
