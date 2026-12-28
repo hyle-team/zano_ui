@@ -411,7 +411,7 @@ export class BackendService {
     generateWallet(path, pass, callback): void {
         const params = {
             path: path,
-            pass: this.encodePassword(pass),
+            pass_base64: this.encodePassword(pass),
         };
         this.runCommand(Commands.generate_wallet, params, callback);
     }
@@ -423,7 +423,7 @@ export class BackendService {
     openWallet(path, pass, txs_to_return, testEmpty, callback): void {
         const params = {
             path: path,
-            pass: this.encodePassword(pass),
+            pass_base64: this.encodePassword(pass),
             txs_to_return: txs_to_return,
         };
         params['testEmpty'] = !!testEmpty;
@@ -462,8 +462,8 @@ export class BackendService {
         const params = {
             seed_phrase: seed_phrase,
             path: path,
-            pass: this.encodePassword(pass),
-            seed_pass: this.encodePassword(seed_pass),
+            pass_base64: this.encodePassword(pass),
+            seed_pass_base64: this.encodePassword(seed_pass),
         };
         this.runCommand(Commands.restore_wallet, params, callback);
     }
