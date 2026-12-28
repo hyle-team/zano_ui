@@ -411,7 +411,7 @@ export class BackendService {
     generateWallet(path, pass, callback): void {
         const params = {
             path: path,
-            pass: this.encodePassword(pass),
+            pass_base64: this.encodePassword(pass),
         };
         this.runCommand(Commands.generate_wallet, params, callback);
     }
@@ -423,7 +423,7 @@ export class BackendService {
     openWallet(path, pass, txs_to_return, testEmpty, callback): void {
         const params = {
             path: path,
-            pass: this.encodePassword(pass),
+            pass_base64: this.encodePassword(pass),
             txs_to_return: txs_to_return,
         };
         params['testEmpty'] = !!testEmpty;
@@ -435,27 +435,35 @@ export class BackendService {
     }
 
     getSmartWalletInfo({ wallet_id, seed_password }, callback): void {
-        this.runCommand(Commands.get_smart_wallet_info, { wallet_id: +wallet_id, seed_password: this.encodePassword(seed_password) }, callback);
+        this.runCommand(
+            Commands.get_smart_wallet_info,
+            { wallet_id: +wallet_id, seed_password_base64: this.encodePassword(seed_password) },
+            callback
+        );
     }
 
-    getSeedPhraseInfo(param, callback): void {
-        this.runCommand(Commands.get_seed_phrase_info, { ...param, seed_password: this.encodePassword(param.seed_password) }, callback);
+    getSeedPhraseInfo({ seed_phrase, seed_password }, callback): void {
+        this.runCommand(Commands.get_seed_phrase_info, { seed_phrase, seed_password_base64: this.encodePassword(seed_password) }, callback);
     }
 
     runWallet(wallet_id, callback?): void {
         this.runCommand(Commands.run_wallet, { wallet_id: +wallet_id }, callback);
     }
 
-    isValidRestoreWalletText(param, callback): void {
-        this.runCommand(Commands.is_valid_restore_wallet_text, { ...param, seed_password: this.encodePassword(param.seed_password) }, callback);
+    isValidRestoreWalletText({ seed_phrase, seed_password }, callback): void {
+        this.runCommand(
+            Commands.is_valid_restore_wallet_text,
+            { seed_phrase, seed_password_base64: this.encodePassword(seed_password) },
+            callback
+        );
     }
 
     restoreWallet(path, pass, seed_phrase, seed_pass, callback): void {
         const params = {
             seed_phrase: seed_phrase,
             path: path,
-            pass: this.encodePassword(pass),
-            seed_pass: this.encodePassword(seed_pass),
+            pass_base64: this.encodePassword(pass),
+            seed_pass_base64: this.encodePassword(seed_pass),
         };
         this.runCommand(Commands.restore_wallet, params, callback);
     }
