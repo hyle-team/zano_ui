@@ -24,16 +24,7 @@
                     {{ !isSentSuccess && !isSentFailed ? '...' : '' }}
                 </p>
 
-                <ng-container *ngIf="responseData$ | async as data">
-                    <ng-container
-                        *ngTemplateOutlet="
-                            errorCodesTemplate;
-                            context: {
-                                error_code: data.error_code
-                            }
-                        "
-                    ></ng-container>
-                </ng-container>
+                <ng-container *ngTemplateOutlet="errorCodesTemplate"></ng-container>
             </div>
 
             <div class="details border-radius-0_8-rem overflow-hidden" fxFlex="0 0 auto" fxLayout="column">
@@ -115,16 +106,8 @@
                                     bytes
                                 </div>
                             </li>
-                            <li *ngIf="data.error_code !== 'OK'" class="item">
-                                <ng-container
-                                    *ngTemplateOutlet="
-                                        errorCodesTemplate;
-                                        context: {
-                                            prefix: 'Error:',
-                                            error_code: data.error_code
-                                        }
-                                    "
-                                ></ng-container>
+                            <li *ngIf="errorKey" class="item">
+                                <ng-container *ngTemplateOutlet="errorCodesTemplate"></ng-container>
                             </li>
                         </ng-container>
                     </ul>
@@ -139,18 +122,8 @@
     </div>
 </div>
 
-<ng-template #errorCodesTemplate let-prefix="prefix" let-error_code="error_code">
-    <ng-container [ngSwitch]="error_code | extractErrorCode">
-        <ng-container *ngSwitchCase="'NOT_ENOUGH_MONEY'">
-            <p class="color-red word-break-break-all">
-                {{ 'MODALS.ERROR' | translate }}: {{ 'SEND.ERROR_CODES.' + (error_code | extractErrorCode) | translate }}
-            </p>
-        </ng-container>
-        <ng-container *ngSwitchCase="'OK'"></ng-container>
-        <ng-container *ngSwitchDefault>
-            <p class="color-red word-break-break-all">
-                {{ 'MODALS.ERROR' | translate }}: {{ 'ERRORS.' + (error_code | extractErrorCode) | translate }}
-            </p>
-        </ng-container>
-    </ng-container>
+<ng-template #errorCodesTemplate>
+    <p *ngIf="errorKey" class="color-red word-break-break-all">
+        {{ 'MODALS.ERROR' | translate }}: {{ errorKey | translate }}
+    </p>
 </ng-template>
