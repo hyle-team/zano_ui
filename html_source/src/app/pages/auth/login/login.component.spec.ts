@@ -9,13 +9,14 @@ import { WalletsService } from '@parts/services/wallets.service';
 import { of } from 'rxjs';
 import { LoginComponent } from './login.component';
 
-describe('LoginComponent master password creation', () => {
+describe('LoginComponent master password', () => {
     const newPassword = 'NewPassword123';
     const createVariables = () => ({
         appPass: '',
         appLogin: false,
         dataIsLoaded: false,
-        settings: { appLockTime: 5 },
+        wallets: [],
+        settings: { appLockTime: 5, zanoCompanionForm: { zanoCompation: false } },
         startCountdown: jasmine.createSpy('startCountdown'),
     });
     let component: LoginComponent;
@@ -27,7 +28,7 @@ describe('LoginComponent master password creation', () => {
 
     beforeEach(() => {
         variables = createVariables();
-        backend = jasmine.createSpyObj<BackendService>('BackendService', ['setMasterPassword', 'storeSecureAppData']);
+        backend = jasmine.createSpyObj<BackendService>('BackendService', ['setMasterPassword', 'storeSecureAppData', 'getSecureAppData']);
         backend.setMasterPassword.and.callFake((_, callback) => {
             finishSetPassword = callback;
         });
@@ -70,6 +71,30 @@ describe('LoginComponent master password creation', () => {
         component.onSkipCreatePass();
 
         expect(variables.appLogin).toBeTrue();
+        expect(router.navigate).toHaveBeenCalledOnceWith(['/']);
+    });
+
+    it('sets the session password only after loading secure data successfully', () => {
+        const wrongPassword = 'WrongPassword123';
+        component.loginForm.controls.password.setValue(wrongPassword);
+        component.onSubmitAuthPass();
+
+        expect(backend.getSecureAppData).toHaveBeenCalledOnceWith({ pass: wrongPassword }, jasmine.any(Function));
+        expect(variables.appPass).toBe('');
+        backend.getSecureAppData.calls.mostRecent().args[1](false, { error_code: 'WRONG_PASSWORD' });
+        expect(variables.appPass).toBe('');
+        expect(variables.appLogin).toBeFalse();
+        expect(component.loginForm.controls.password.hasError('wrong_password')).toBeTrue();
+
+        component.loginForm.controls.password.setValue(newPassword);
+        component.onSubmitAuthPass();
+
+        expect(backend.getSecureAppData).toHaveBeenCalledWith({ pass: newPassword }, jasmine.any(Function));
+        expect(variables.appPass).toBe('');
+        backend.getSecureAppData.calls.mostRecent().args[1](false, { wallets: [] });
+        expect(variables.appPass).toBe(newPassword);
+        expect(variables.appLogin).toBeTrue();
+        expect(variables.dataIsLoaded).toBeTrue();
         expect(router.navigate).toHaveBeenCalledOnceWith(['/']);
     });
 

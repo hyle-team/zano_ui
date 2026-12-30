@@ -200,10 +200,11 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.submitLoading = true;
 
         if (this.loginForm.valid) {
-            this.variablesService.appPass = this.loginForm.get('password').value;
+            const appPass = this.loginForm.get('password').value;
             if (this.variablesService.dataIsLoaded) {
-                this.backend.checkMasterPassword({ pass: this.variablesService.appPass }, (status) => {
+                this.backend.checkMasterPassword({ pass: appPass }, (status) => {
                     if (status) {
+                        this.variablesService.appPass = appPass;
                         this.variablesService.appLogin = true;
                         if (this.variablesService.settings.appLockTime) {
                             this.variablesService.startCountdown();
@@ -222,7 +223,7 @@ export class LoginComponent implements OnInit, OnDestroy {
                     }
                 });
             } else {
-                this.getData(this.variablesService.appPass);
+                this.getData(appPass);
             }
         } else {
             this.submitLoading = false;
@@ -235,10 +236,10 @@ export class LoginComponent implements OnInit, OnDestroy {
                 this.setAuthPassError(null);
                 this.variablesService.appLogin = true;
                 this.variablesService.dataIsLoaded = true;
+                this.variablesService.appPass = appPass;
                 if (this.variablesService.settings.appLockTime) {
                     this.variablesService.startCountdown();
                 }
-                this.variablesService.appPass = appPass;
                 const isEmptyObject = Object.keys(data).length === 0 && data.constructor === Object;
 
                 if (this.variablesService.wallets.length > 0) {
