@@ -1,7 +1,7 @@
 import { inject, Injectable, NgZone, OnDestroy } from '@angular/core';
 import { Wallet } from '@api/models/wallet.model';
 import { Contact } from '@api/models/contact.model';
-import { BehaviorSubject, EMPTY, from, mergeMap, Observable, Subject, take, toArray } from 'rxjs';
+import { BehaviorSubject, EMPTY, from, mergeMap, Observable, ReplaySubject, Subject, take, toArray } from 'rxjs';
 import { Idle } from 'idlejs/dist';
 import { Router } from '@angular/router';
 import { ContextMenuComponent, ContextMenuService } from '@perfectmemory/ngx-contextmenu';
@@ -23,7 +23,7 @@ import { createDefaultAppSettings } from '@parts/functions/create-default-app-se
 export class VariablesService implements OnDestroy {
     settings: AppSettings = createDefaultAppSettings();
 
-    disable_price_fetch$ = new BehaviorSubject<boolean>(false);
+    disable_price_fetch$ = new ReplaySubject<boolean>(1);
 
     visibilityBalance$ = new BehaviorSubject<boolean>(this.settings.visibilityBalance);
 
@@ -423,8 +423,10 @@ export class VariablesService implements OnDestroy {
 
         const concurrency = 6;
 
-        from(ids)
+        this.disable_price_fetch$
             .pipe(
+                take(1),
+                mergeMap((disabled) => (disabled === false ? from(ids) : EMPTY)),
                 mergeMap(
                     (asset_id: string) =>
                         this._apiZanoService.getCurrentPriceForAsset(asset_id).pipe(

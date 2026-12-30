@@ -98,6 +98,7 @@ export class AppComponent implements OnInit, OnDestroy {
                 this._backendService.webkitLaunchedScript();
 
                 this._backendService.start_backend(false, '127.0.0.1', 11512);
+                this._backendService.getOptions();
 
                 this._backendService.eventSubscribe(Commands.quit_requested, () => {
                     if (this.onQuitRequest) {
