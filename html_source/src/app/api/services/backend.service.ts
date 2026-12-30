@@ -816,7 +816,9 @@ export class BackendService {
                     rpc_port: number;
                 }
             ) => {
-                this.variablesService.disable_price_fetch$.next(disable_price_fetch);
+                if (status && typeof disable_price_fetch === 'boolean') {
+                    this.ngZone.run(() => this.variablesService.disable_price_fetch$.next(disable_price_fetch));
+                }
                 this.variablesService.use_debug_mode$.next(use_debug_mode);
                 this.variablesService.rpc_port = rpc_port;
             }
