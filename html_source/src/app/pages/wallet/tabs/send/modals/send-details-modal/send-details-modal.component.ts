@@ -18,6 +18,7 @@ import {
     ResponseAsyncTransfer,
     StatusCurrentActionState,
 } from '@api/services/backend.service';
+import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { VariablesService } from '@parts/services/variables.service';
 import { filter, takeUntil } from 'rxjs/operators';
@@ -61,9 +62,16 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
 
     success = false;
 
+    errorKey: string | null = null;
+
     private destroy$: Subject<void> = new Subject<void>();
 
-    constructor(private backendService: BackendService, private variablesService: VariablesService, private renderer: Renderer2) {}
+    constructor(
+        private backendService: BackendService,
+        private variablesService: VariablesService,
+        private renderer: Renderer2,
+        private translate: TranslateService
+    ) {}
 
     get currentActionState(): CurrentActionState {
         return this.currentActionState$.value;
@@ -119,6 +127,7 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
                     const { response_data } = response;
                     const success = response_data?.success ?? false;
                     this.success = success;
+                    this.errorKey = this.getErrorKey(response.error_code);
 
                     const actionState: CurrentActionState = {
                         status: success ? StatusCurrentActionState.STATE_SENT_SUCCESS : StatusCurrentActionState.STATE_SEND_FAILED,
@@ -153,6 +162,27 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
 
     isFailed(action: CurrentActionState): boolean {
         return failedStatuses.includes(action && action.status);
+    }
+
+    private getErrorKey(error: string): string | null {
+        const [status, rpcCode, reason] = (error ?? '').split(':', 3).map((part) => part.trim());
+        if (status === 'OK') {
+            return null;
+        }
+
+        let code = status;
+        if (status === 'FAILED') {
+            code = rpcCode === 'WALLET_RPC_ERROR_CODE_GENERIC_TRANSFER_ERROR' ? reason : rpcCode;
+        }
+        if (code === 'NOT_ENOUGH_MONEY' || code === 'WALLET_RPC_ERROR_CODE_NOT_ENOUGH_MONEY') {
+            return 'SEND.ERROR_CODES.NOT_ENOUGH_MONEY';
+        }
+        if (!code || !/^[A-Z][A-Z0-9_]*$/.test(code)) {
+            return 'ERRORS.UNKNOWN';
+        }
+
+        const key = `ERRORS.${code}`;
+        return this.translate.instant(key) === key ? 'ERRORS.UNKNOWN' : key;
     }
 
     private scrollToBottomDetailsList(): void {
